@@ -1,0 +1,45 @@
+<html>
+    <head></head>
+    <body>
+        {% if job %}
+  <h2>Skill Gap Analysis for {{ job.title }}</h2>
+{% else %}
+  <h2>General Skill Gap Analysis (Based on Your Resume)</h2>
+{% endif %}
+
+<h3>Your Skills</h3>
+<ul>
+  {% for skill in user_skills %}
+    <li>{{ skill }}</li>
+  {% endfor %}
+</ul>
+
+{% if job %}
+  <h3>Missing Skills</h3>
+  {% if missing_skills %}
+    <ul>
+      {% for skill in missing_skills %}
+        <li style="color:red;">{{ skill }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You have all the required skills 🎉</p>
+  {% endif %}
+{% else %}
+  <h3>Job-specific Skill Gaps</h3>
+  {% if job_gaps %}
+    {% for gap in job_gaps %}
+      <h4>{{ gap.job.title }}</h4>
+      <ul>
+        {% for skill in gap.missing_skills %}
+          <li style="color:red;">{{ skill }}</li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  {% else %}
+    <p>No gaps found for any jobs based on your resume ✅</p>
+  {% endif %}
+{% endif %}
+
+    </body>
+</html>

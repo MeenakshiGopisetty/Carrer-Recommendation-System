@@ -1,0 +1,554 @@
+/*
+SQLyog Community v13.2.1 (64 bit)
+MySQL - 8.0.43 : Database - career_db
+*********************************************************************
+*/
+
+/*!40101 SET NAMES utf8 */;
+
+/*!40101 SET SQL_MODE=''*/;
+
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+CREATE DATABASE /*!32312 IF NOT EXISTS*/`career_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+
+USE `career_db`;
+
+/*Table structure for table `auth_group` */
+
+DROP TABLE IF EXISTS `auth_group`;
+
+CREATE TABLE `auth_group` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(150) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `auth_group` */
+
+/*Table structure for table `auth_group_permissions` */
+
+DROP TABLE IF EXISTS `auth_group_permissions`;
+
+CREATE TABLE `auth_group_permissions` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `group_id` int NOT NULL,
+  `permission_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `auth_group_permissions_group_id_permission_id_0cd325b0_uniq` (`group_id`,`permission_id`),
+  KEY `auth_group_permissio_permission_id_84c5c92e_fk_auth_perm` (`permission_id`),
+  CONSTRAINT `auth_group_permissio_permission_id_84c5c92e_fk_auth_perm` FOREIGN KEY (`permission_id`) REFERENCES `auth_permission` (`id`),
+  CONSTRAINT `auth_group_permissions_group_id_b120cbf9_fk_auth_group_id` FOREIGN KEY (`group_id`) REFERENCES `auth_group` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `auth_group_permissions` */
+
+/*Table structure for table `auth_permission` */
+
+DROP TABLE IF EXISTS `auth_permission`;
+
+CREATE TABLE `auth_permission` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `content_type_id` int NOT NULL,
+  `codename` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `auth_permission_content_type_id_codename_01ab375a_uniq` (`content_type_id`,`codename`),
+  CONSTRAINT `auth_permission_content_type_id_2f476e4b_fk_django_co` FOREIGN KEY (`content_type_id`) REFERENCES `django_content_type` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=61 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `auth_permission` */
+
+insert  into `auth_permission`(`id`,`name`,`content_type_id`,`codename`) values 
+(1,'Can add log entry',1,'add_logentry'),
+(2,'Can change log entry',1,'change_logentry'),
+(3,'Can delete log entry',1,'delete_logentry'),
+(4,'Can view log entry',1,'view_logentry'),
+(5,'Can add permission',2,'add_permission'),
+(6,'Can change permission',2,'change_permission'),
+(7,'Can delete permission',2,'delete_permission'),
+(8,'Can view permission',2,'view_permission'),
+(9,'Can add group',3,'add_group'),
+(10,'Can change group',3,'change_group'),
+(11,'Can delete group',3,'delete_group'),
+(12,'Can view group',3,'view_group'),
+(13,'Can add user',4,'add_user'),
+(14,'Can change user',4,'change_user'),
+(15,'Can delete user',4,'delete_user'),
+(16,'Can view user',4,'view_user'),
+(17,'Can add content type',5,'add_contenttype'),
+(18,'Can change content type',5,'change_contenttype'),
+(19,'Can delete content type',5,'delete_contenttype'),
+(20,'Can view content type',5,'view_contenttype'),
+(21,'Can add session',6,'add_session'),
+(22,'Can change session',6,'change_session'),
+(23,'Can delete session',6,'delete_session'),
+(24,'Can view session',6,'view_session'),
+(25,'Can add job',7,'add_job'),
+(26,'Can change job',7,'change_job'),
+(27,'Can delete job',7,'delete_job'),
+(28,'Can view job',7,'view_job'),
+(29,'Can add user profile',8,'add_userprofile'),
+(30,'Can change user profile',8,'change_userprofile'),
+(31,'Can delete user profile',8,'delete_userprofile'),
+(32,'Can view user profile',8,'view_userprofile'),
+(33,'Can add skill gap',9,'add_skillgap'),
+(34,'Can change skill gap',9,'change_skillgap'),
+(35,'Can delete skill gap',9,'delete_skillgap'),
+(36,'Can view skill gap',9,'view_skillgap'),
+(37,'Can add skill',10,'add_skill'),
+(38,'Can change skill',10,'change_skill'),
+(39,'Can delete skill',10,'delete_skill'),
+(40,'Can view skill',10,'view_skill'),
+(41,'Can add roadmap',11,'add_roadmap'),
+(42,'Can change roadmap',11,'change_roadmap'),
+(43,'Can delete roadmap',11,'delete_roadmap'),
+(44,'Can view roadmap',11,'view_roadmap'),
+(45,'Can add resume',12,'add_resume'),
+(46,'Can change resume',12,'change_resume'),
+(47,'Can delete resume',12,'delete_resume'),
+(48,'Can view resume',12,'view_resume'),
+(49,'Can add recommendation',13,'add_recommendation'),
+(50,'Can change recommendation',13,'change_recommendation'),
+(51,'Can delete recommendation',13,'delete_recommendation'),
+(52,'Can view recommendation',13,'view_recommendation'),
+(53,'Can add feedback',14,'add_feedback'),
+(54,'Can change feedback',14,'change_feedback'),
+(55,'Can delete feedback',14,'delete_feedback'),
+(56,'Can view feedback',14,'view_feedback'),
+(57,'Can add roadmap item',15,'add_roadmapitem'),
+(58,'Can change roadmap item',15,'change_roadmapitem'),
+(59,'Can delete roadmap item',15,'delete_roadmapitem'),
+(60,'Can view roadmap item',15,'view_roadmapitem');
+
+/*Table structure for table `auth_user` */
+
+DROP TABLE IF EXISTS `auth_user`;
+
+CREATE TABLE `auth_user` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `password` varchar(128) NOT NULL,
+  `last_login` datetime(6) DEFAULT NULL,
+  `is_superuser` tinyint(1) NOT NULL,
+  `username` varchar(150) NOT NULL,
+  `first_name` varchar(150) NOT NULL,
+  `last_name` varchar(150) NOT NULL,
+  `email` varchar(254) NOT NULL,
+  `is_staff` tinyint(1) NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `date_joined` datetime(6) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`)
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `auth_user` */
+
+insert  into `auth_user`(`id`,`password`,`last_login`,`is_superuser`,`username`,`first_name`,`last_name`,`email`,`is_staff`,`is_active`,`date_joined`) values 
+(3,'pbkdf2_sha256$600000$TgT3zqDf5DOxkmpbNAgrme$fJuhAiFEnpJ1di93Zmw64AQ+9M87R8LlRMxLcCzBmrU=',NULL,0,'alice','','','venkatinnovativeproject@gmail.com',0,1,'2025-09-16 06:55:09.858527'),
+(4,'pbkdf2_sha256$600000$DEJaSqx698jG7rbPl8kHJz$zeLvQeFDNSXdvSW2HTH4nCWoymT7qzfcHdoJtOaZkfA=',NULL,0,'koti','','','bodachinnu2@gmail.com',0,1,'2025-09-16 06:56:45.604872'),
+(5,'pbkdf2_sha256$600000$ZYIRW6dskCpMvekzzbFrmV$iGhOW1N0/RSwKgmoXmQpdJtJTDWQL02IZNjZsscfLQk=',NULL,0,'abc','','','gopikrishna.ganipisetty1996@gmail.com',0,1,'2025-09-16 07:15:16.716282'),
+(6,'pbkdf2_sha256$600000$e8SK2QbsyJP85BNowPTOzl$VRT8EdhTjT9rTj7Vjfq1uLQw/hxgAut97CIaswx4jZ4=',NULL,0,'abcd','','','gopikrishna.ganipisetty@gmail.com',0,1,'2025-09-16 07:24:55.011069'),
+(7,'pbkdf2_sha256$600000$jV625eISayH1vQWMLQxQBg$pZbs28CcipwKdv3iFuDQWbOrUvdH2eIBOoYe89Zdny4=','2025-09-16 07:38:01.706684',0,'ram','','','gopikrishna.ganipisetty@gmail.com',0,1,'2025-09-16 07:37:27.992344'),
+(8,'pbkdf2_sha256$600000$0YSWhFUUDuZA8atFMxDngU$sKCdw2L8+qg5u78LSm0+LZDrMYg1jOr2R0TecwWkLoI=','2025-09-16 08:00:09.812363',0,'ddd','','','gopikrishna.ganipisetty@gmail.com',0,1,'2025-09-16 07:59:50.792912'),
+(9,'pbkdf2_sha256$600000$TQULSdM8xrY3FocXo3uUMJ$o2jJpzoadikslMQWgs6QMo1HxDamNiaRsP5CFDw4Gl4=',NULL,0,'xyz','','','gopikrishna.ganipisetty@gmail.com',0,1,'2025-09-16 09:38:47.598978'),
+(10,'pbkdf2_sha256$600000$FNa61TCpG2R5MxV6GqTCIo$Y1zKd5qUdrD3bTasp+MbCYCc7CpZpvXUfseyI07nFk8=',NULL,0,'vvvv','','','gopikrishna.ganipisetty@gmail.com',0,1,'2025-09-16 09:40:09.193143'),
+(11,'pbkdf2_sha256$600000$awzSjvcgFXq9NSNg68q0Vv$hwa1QLRlKvAvHkllVFpxmOtj0uOvjSgWTbfLMDUx+vw=','2025-09-16 09:45:12.026152',0,'rajaa','','','gopikrishna.ganipisetty@gmail.com',0,1,'2025-09-16 09:44:49.992457'),
+(12,'pbkdf2_sha256$600000$bligF3Y2y9Diue8ZlIsQYc$MP5u+BSUClJVWFbEKtJ3dT0dnt/OsgTL2EHp5fv5a+Q=','2025-09-16 10:59:15.316820',0,'harsha','','','gopikrishna.ganipisetty@gmail.com',0,1,'2025-09-16 10:58:58.166443'),
+(13,'pbkdf2_sha256$600000$F5Y4uRX319n2sqaztqlrPB$53KpZ3rZ7CcFL+CQW0XA9QGyG9EXlRVKbej5LvVJGBk=','2025-09-16 11:16:09.909050',0,'fff','','','gopikrishna.ganipisetty@gmail.com',0,1,'2025-09-16 11:15:48.913255');
+
+/*Table structure for table `auth_user_groups` */
+
+DROP TABLE IF EXISTS `auth_user_groups`;
+
+CREATE TABLE `auth_user_groups` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `group_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `auth_user_groups_user_id_group_id_94350c0c_uniq` (`user_id`,`group_id`),
+  KEY `auth_user_groups_group_id_97559544_fk_auth_group_id` (`group_id`),
+  CONSTRAINT `auth_user_groups_group_id_97559544_fk_auth_group_id` FOREIGN KEY (`group_id`) REFERENCES `auth_group` (`id`),
+  CONSTRAINT `auth_user_groups_user_id_6a12ed8b_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `auth_user_groups` */
+
+/*Table structure for table `auth_user_user_permissions` */
+
+DROP TABLE IF EXISTS `auth_user_user_permissions`;
+
+CREATE TABLE `auth_user_user_permissions` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `permission_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `auth_user_user_permissions_user_id_permission_id_14a6b632_uniq` (`user_id`,`permission_id`),
+  KEY `auth_user_user_permi_permission_id_1fbb5f2c_fk_auth_perm` (`permission_id`),
+  CONSTRAINT `auth_user_user_permi_permission_id_1fbb5f2c_fk_auth_perm` FOREIGN KEY (`permission_id`) REFERENCES `auth_permission` (`id`),
+  CONSTRAINT `auth_user_user_permissions_user_id_a95ead1b_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `auth_user_user_permissions` */
+
+/*Table structure for table `core_feedback` */
+
+DROP TABLE IF EXISTS `core_feedback`;
+
+CREATE TABLE `core_feedback` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `rating` int NOT NULL,
+  `comments` longtext,
+  `created_at` datetime(6) NOT NULL,
+  `user_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `core_feedback_user_id_630c6a53_fk_auth_user_id` (`user_id`),
+  CONSTRAINT `core_feedback_user_id_630c6a53_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `core_feedback` */
+
+/*Table structure for table `core_job` */
+
+DROP TABLE IF EXISTS `core_job`;
+
+CREATE TABLE `core_job` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) NOT NULL,
+  `description` longtext NOT NULL,
+  `required_skills` longtext NOT NULL,
+  `source` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=21473 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `core_job` */
+
+insert  into `core_job`(`id`,`title`,`description`,`required_skills`,`source`) values 
+/*Table structure for table `core_recommendation` */
+
+DROP TABLE IF EXISTS `core_recommendation`;
+
+CREATE TABLE `core_recommendation` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `match_score` double NOT NULL,
+  `recommended_at` datetime(6) NOT NULL,
+  `job_id` bigint NOT NULL,
+  `user_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `core_recommendation_job_id_bb033014_fk_core_job_id` (`job_id`),
+  KEY `core_recommendation_user_id_6a46472f_fk_auth_user_id` (`user_id`),
+  CONSTRAINT `core_recommendation_job_id_bb033014_fk_core_job_id` FOREIGN KEY (`job_id`) REFERENCES `core_job` (`id`),
+  CONSTRAINT `core_recommendation_user_id_6a46472f_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `core_recommendation` */
+
+/*Table structure for table `core_resume` */
+
+DROP TABLE IF EXISTS `core_resume`;
+
+CREATE TABLE `core_resume` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `file` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `extracted_text` longtext COLLATE utf8mb4_unicode_ci,
+  `uploaded_at` datetime(6) NOT NULL,
+  `user_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `core_resume_user_id_b7bd5f45_fk_auth_user_id` (`user_id`),
+  CONSTRAINT `core_resume_user_id_b7bd5f45_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+/*Data for the table `core_resume` */
+
+insert  into `core_resume`(`id`,`file`,`extracted_text`,`uploaded_at`,`user_id`) values 
+(1,'resumes/koteswari-1_1.pdf',NULL,'2025-09-16 07:53:23.034510',7),
+(2,'resumes/koteswari-1_1_NJFyz5O.pdf',NULL,'2025-09-16 08:00:24.978100',8),
+(3,'resumes/koteswari-1_1_nfln49W.pdf','KOTESWARI BODA  \n                +91 9014794247               ✉  chinnuboda2@gmail.com               ? Linked In                     GitHub  \nOBJECTIVE  \nMotivated Computer Science graduate  with a strong interest in Django , full stack web development. Eager to apply my \nskills in building web applications and to gain real -world experience by contributing to a professional development \nteam  \nPROJECTS  \nCity Guide -City Explorer Website                                                                                                              \n• Developed a City Explorer  – City Guide  website  using Django , HTML , CSS, AND SQL \n• Developed a city guide  website  that display information about various cities and the ir top places  \n• Tourist,  Attractions,  restaurants, and hotels. Implemented a user -friendly  interface and managed content \nthrough Django’s admin panel   \n \nSKILLS  \nProgram ming languages : Python, JavaScript , Full stack develop er \nFronte nd: HTML5,  CSS3, React.js   \nBackend : Django, Django REST Framework (DRF) ,Node.js  \nDatabases : MySQL  \nVersion  Control : Git, GitHub  \nOther  Skills : DSA, REST API, MVC Architecture, Responsive Web Design, OS  \n \nEDUCATION  \nSt Mary’s  Group  of Institutions  Guntur  for Women                                                                          \nBachelor of Technology – Computer Science and Engineering, GPA: 70                         \n \nACHIEVEMENTS  & CERTIFICATIONS  \n• Participated in AI Governance Hack athon  organized by AMR college.  \n• Participated South Zone Inter University Basketball  games . \n• Basketball Inter  University  South  Zone  Selections  Comes Central Zone . \n• I participated in two hackathons organized by the company Data  valley . \n• joined a full stack training course in college, offered by the company Data valley . \n \nDECLARATION  \nI hereby declare that the information provided above is true to the best of my knowledge and belief.  \n \nPlace : Guntur                                                                                                                               Signature :  \nDate: 1 6/5/2025                                                                                                                       KOTESWARI BODA','2025-09-16 08:04:12.461217',8),
+(4,'resumes/koteswari-1_1_uO9iBZh.pdf','KOTESWARI BODA  \n                +91 9014794247               ✉  chinnuboda2@gmail.com               ? Linked In                     GitHub  \nOBJECTIVE  \nMotivated Computer Science graduate  with a strong interest in Django , full stack web development. Eager to apply my \nskills in building web applications and to gain real -world experience by contributing to a professional development \nteam  \nPROJECTS  \nCity Guide -City Explorer Website                                                                                                              \n• Developed a City Explorer  – City Guide  website  using Django , HTML , CSS, AND SQL \n• Developed a city guide  website  that display information about various cities and the ir top places  \n• Tourist,  Attractions,  restaurants, and hotels. Implemented a user -friendly  interface and managed content \nthrough Django’s admin panel   \n \nSKILLS  \nProgram ming languages : Python, JavaScript , Full stack develop er \nFronte nd: HTML5,  CSS3, React.js   \nBackend : Django, Django REST Framework (DRF) ,Node.js  \nDatabases : MySQL  \nVersion  Control : Git, GitHub  \nOther  Skills : DSA, REST API, MVC Architecture, Responsive Web Design, OS  \n \nEDUCATION  \nSt Mary’s  Group  of Institutions  Guntur  for Women                                                                          \nBachelor of Technology – Computer Science and Engineering, GPA: 70                         \n \nACHIEVEMENTS  & CERTIFICATIONS  \n• Participated in AI Governance Hack athon  organized by AMR college.  \n• Participated South Zone Inter University Basketball  games . \n• Basketball Inter  University  South  Zone  Selections  Comes Central Zone . \n• I participated in two hackathons organized by the company Data  valley . \n• joined a full stack training course in college, offered by the company Data valley . \n \nDECLARATION  \nI hereby declare that the information provided above is true to the best of my knowledge and belief.  \n \nPlace : Guntur                                                                                                                               Signature :  \nDate: 1 6/5/2025                                                                                                                       KOTESWARI BODA','2025-09-16 08:04:28.124286',8),
+(5,'resumes/koteswari-1_1_yetz2bz.pdf','KOTESWARI BODA  \n                +91 9014794247               ✉  chinnuboda2@gmail.com               ? Linked In                     GitHub  \nOBJECTIVE  \nMotivated Computer Science graduate  with a strong interest in Django , full stack web development. Eager to apply my \nskills in building web applications and to gain real -world experience by contributing to a professional development \nteam  \nPROJECTS  \nCity Guide -City Explorer Website                                                                                                              \n• Developed a City Explorer  – City Guide  website  using Django , HTML , CSS, AND SQL \n• Developed a city guide  website  that display information about various cities and the ir top places  \n• Tourist,  Attractions,  restaurants, and hotels. Implemented a user -friendly  interface and managed content \nthrough Django’s admin panel   \n \nSKILLS  \nProgram ming languages : Python, JavaScript , Full stack develop er \nFronte nd: HTML5,  CSS3, React.js   \nBackend : Django, Django REST Framework (DRF) ,Node.js  \nDatabases : MySQL  \nVersion  Control : Git, GitHub  \nOther  Skills : DSA, REST API, MVC Architecture, Responsive Web Design, OS  \n \nEDUCATION  \nSt Mary’s  Group  of Institutions  Guntur  for Women                                                                          \nBachelor of Technology – Computer Science and Engineering, GPA: 70                         \n \nACHIEVEMENTS  & CERTIFICATIONS  \n• Participated in AI Governance Hack athon  organized by AMR college.  \n• Participated South Zone Inter University Basketball  games . \n• Basketball Inter  University  South  Zone  Selections  Comes Central Zone . \n• I participated in two hackathons organized by the company Data  valley . \n• joined a full stack training course in college, offered by the company Data valley . \n \nDECLARATION  \nI hereby declare that the information provided above is true to the best of my knowledge and belief.  \n \nPlace : Guntur                                                                                                                               Signature :  \nDate: 1 6/5/2025                                                                                                                       KOTESWARI BODA','2025-09-16 08:07:52.404472',8),
+(6,'resumes/koteswari-1_1_9qe8VSO.pdf','KOTESWARI BODA  \n                +91 9014794247               ✉  chinnuboda2@gmail.com               ? Linked In                     GitHub  \nOBJECTIVE  \nMotivated Computer Science graduate  with a strong interest in Django , full stack web development. Eager to apply my \nskills in building web applications and to gain real -world experience by contributing to a professional development \nteam  \nPROJECTS  \nCity Guide -City Explorer Website                                                                                                              \n• Developed a City Explorer  – City Guide  website  using Django , HTML , CSS, AND SQL \n• Developed a city guide  website  that display information about various cities and the ir top places  \n• Tourist,  Attractions,  restaurants, and hotels. Implemented a user -friendly  interface and managed content \nthrough Django’s admin panel   \n \nSKILLS  \nProgram ming languages : Python, JavaScript , Full stack develop er \nFronte nd: HTML5,  CSS3, React.js   \nBackend : Django, Django REST Framework (DRF) ,Node.js  \nDatabases : MySQL  \nVersion  Control : Git, GitHub  \nOther  Skills : DSA, REST API, MVC Architecture, Responsive Web Design, OS  \n \nEDUCATION  \nSt Mary’s  Group  of Institutions  Guntur  for Women                                                                          \nBachelor of Technology – Computer Science and Engineering, GPA: 70                         \n \nACHIEVEMENTS  & CERTIFICATIONS  \n• Participated in AI Governance Hack athon  organized by AMR college.  \n• Participated South Zone Inter University Basketball  games . \n• Basketball Inter  University  South  Zone  Selections  Comes Central Zone . \n• I participated in two hackathons organized by the company Data  valley . \n• joined a full stack training course in college, offered by the company Data valley . \n \nDECLARATION  \nI hereby declare that the information provided above is true to the best of my knowledge and belief.  \n \nPlace : Guntur                                                                                                                               Signature :  \nDate: 1 6/5/2025                                                                                                                       KOTESWARI BODA','2025-09-16 09:00:04.641546',8),
+(7,'resumes/koteswari-1_1_aHnlZ0L.pdf','KOTESWARI BODA  \n                +91 9014794247               ✉  chinnuboda2@gmail.com               ? Linked In                     GitHub  \nOBJECTIVE  \nMotivated Computer Science graduate  with a strong interest in Django , full stack web development. Eager to apply my \nskills in building web applications and to gain real -world experience by contributing to a professional development \nteam  \nPROJECTS  \nCity Guide -City Explorer Website                                                                                                              \n• Developed a City Explorer  – City Guide  website  using Django , HTML , CSS, AND SQL \n• Developed a city guide  website  that display information about various cities and the ir top places  \n• Tourist,  Attractions,  restaurants, and hotels. Implemented a user -friendly  interface and managed content \nthrough Django’s admin panel   \n \nSKILLS  \nProgram ming languages : Python, JavaScript , Full stack develop er \nFronte nd: HTML5,  CSS3, React.js   \nBackend : Django, Django REST Framework (DRF) ,Node.js  \nDatabases : MySQL  \nVersion  Control : Git, GitHub  \nOther  Skills : DSA, REST API, MVC Architecture, Responsive Web Design, OS  \n \nEDUCATION  \nSt Mary’s  Group  of Institutions  Guntur  for Women                                                                          \nBachelor of Technology – Computer Science and Engineering, GPA: 70                         \n \nACHIEVEMENTS  & CERTIFICATIONS  \n• Participated in AI Governance Hack athon  organized by AMR college.  \n• Participated South Zone Inter University Basketball  games . \n• Basketball Inter  University  South  Zone  Selections  Comes Central Zone . \n• I participated in two hackathons organized by the company Data  valley . \n• joined a full stack training course in college, offered by the company Data valley . \n \nDECLARATION  \nI hereby declare that the information provided above is true to the best of my knowledge and belief.  \n \nPlace : Guntur                                                                                                                               Signature :  \nDate: 1 6/5/2025                                                                                                                       KOTESWARI BODA','2025-09-16 09:24:09.630729',8),
+(8,'resumes/Gaddeti_Sandeep_2.pdf','GADDETI SANDEEP  \n9703413511  sanjaygeddati@gmail.com  Sandeep Gaddeti | LinkedIn  sanjay0geddati  \n________________________________ ________________________________ ___________   \nObjective: Motivated and detail -oriented Computer Science graduate (B.Tech in AIDS) with a strong \nfoundation in Python, Machine Learning, and Software Development. Seeking an entry -level Junior \nPython Developer  role to build scalable web applications using Django, REST APIs , and follow best \npractices of the software development life cycle (SDLC) . \n ________________________________ ________________________________ _________________   \nEducation:  \nB.Tech in AIDS, St.Mary’s Group of Institutions  \n2021 -2025 | 6.9/10  \n ________________________________ ________________________________ _________________   \nTechnical Skills  \nProgramming: Pytho n, C, Java, R   \nFrameworks & Libraries: Django, OpenCV , Scikit -learn, Pandas    \nWeb Development: HTML, CSS, REST APIs    \nDatabases: MySQL, SQLite, MongoDB, SQL   \nTesting & Concepts: Unit Testing, OOP (Object -Oriented Programming), Data Structures  \nTools & Version Control: Git, GitHub, VS Code, Docker    \nMethodologies: Agile, SDLC (Software Development Life Cycle)  \n ________________________________ ________________________________ _________________   \nAcademic / Personal Projects  \n  Title: Human Activity Recognition Using Deep Learning  \n- Built a real -time system that classifies human actions from video streams   \n- Integrated OpenCV with ONNX model and NumPy for efficient frame processing   \n- Achieved 85% accuracy on custom activity dataset   \n- Tech Stack: Python, OpenCV, ONNX, NumPy  \n ________________________________ ________________________________ _________________   \nInternships / Training  \n Software Developer Intern  \n Venkat Innovative Projects, Jan 2025 – Jun 2025   \n- Developed backend APIs using Django and MySQL   \n- Participated in daily stand -ups and code reviews with Agile team   \n- Automated data preprocessing for cli ent reports using Pandas  \n ________________________________ ________________________________ _________________   \nCertifications  \nDevOps Internship – SANVI Technologies (May –July 2023)   \nData Analytics & Visualization – Accenture (Forage Simulation, Sep 2024)   \nCrash Course on Python – Google via Coursera (Oct 2024)   \n ________________________________ ________________________________ _________________   \nAchievements / Extra -Curricular  \n 2nd Place – College Python Hackathon (2024)   \n Conducted a Workshop on “Python for Beginners” (2023)   \n Class Representative – Coordinated technical events and peer support   \n ________________________________ ________________________________ _________________   \nLanguages:  English  (Fluent), Telugu (N ative) , Hindi  (Conversatio nal)','2025-09-16 09:46:48.515016',11),
+(9,'resumes/SRI_HARSHA_RESUME_FULL_STACK.pdf','MERUGUSRI HARSHA  \n+916305836616   ■Hyderabad  \nlinkedin.com   ■merugusriharshastudy@gmail.com  \n \n \nOBJECTIVE  \nAspiring Software Test Engineer with strong knowledge of Software Development Life Cycle (SDLC), \nTesting Techniques, Defect Life Cycle, and Testing Types. Skilled in both Manual and \nAutomationTesting,withhands -onprojectexperience.SeekinganopportunitytoapplyQAskillsto ensure software \nquality, efficiency, and reliability while contributing to organizati onal success.  \n \n \nEDUCATION  \nB.TechinElectricalandElectronicsEngineering,AnuragUniversity(2022 -2025) -CGPA:6.44 Diploma in \nElectrical and Electronics Engineering, VMR Polytechnic Institution (2019 - 2022) - CGPA: 7.5  \nSSC,Rao’s(EM)HighSchool(2019) -GPA: 9.0 \n \n \nSKILLS \n \nProgramming:Python,C,Java,JavaScript \nDatabase: MySQL, DBMS  \nWebTechnologies:HTML, CSS \nOfficeTools:MS -Office,Excel,PowerPoint,Windows Server  \nSoftSkills:TimeManagement,ProblemSolving,Decision Making  \n \n \nPROJECTS  \nSecureBlockchainforAdmissionProcessinginEducational Institutions  \n• Hyderabad,India  |Jan 2024–Apr2024 - \n• Platform:HTML,Python, Django  \n• Contributedtotestingmodulesensuringsecurity,reliability,anddata validation.  \n• Designed and deployed a secure Django -based web platform to streamline admission processing \nfor educational institutions. - Integrated blockchain ledger technology to ensure immutability, \ntransparency, and tamper -proof storage of student data. - Developed role -based authentication \nsystems for enhanced a ccess control and data privacy. -Achieveda35%reductioninmanualerrors \nandincreasedstakeholdertrustin the admission process.  IoTDeveloper –HybridIoT -BasedHelmetforMinerSafety|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n•  Engineeredasafetyhelmetembedde dwithgassensors(CO,CH4,LPG),IRsensors, and GPS \ntracking modules.  \n•  DevelopedanAndroidmobileapplicationusingFlutterforreal -timemonitoringand instant \nhazard alerts.  \n• Integrated panic alert functionality to automatically notify authorities via email during \nemer gencies. -Enhancedworkersafetyprotocolsbyenablinglivehazarddetectionand location -based \ntracking.  \n \nHomeAutomationProject|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n• Integrated smartdevicesusingWi -Fi, Bluetooth,Zigbee,and Z -Waveforcentralized  control of \nlighting, climate, security, and appliances.  CERTIFICATIONS  \n• Basicsof Python –Infosys Springboard  \n• FundamentalsofPython –Infosys Springboard  \n• Matlab Simulation  \n• HybridVehicle –Corizo  \n \n \nINTERESTS  \nListeningtoMusic,Travelling, Dancing  \n \n \nLANGUAGES  \nEnglish,Telugu, Hindi  \n \n \nDECLARATION  \nIherebydeclarethatthedetailsabovearecorrectandtruetothebestofmy  knowledge.','2025-09-16 09:57:23.074056',11),
+(10,'resumes/SRI_HARSHA_RESUME_FULL_STACK_H5FkQC3.pdf','MERUGUSRI HARSHA  \n+916305836616   ■Hyderabad  \nlinkedin.com   ■merugusriharshastudy@gmail.com  \n \n \nOBJECTIVE  \nAspiring Software Test Engineer with strong knowledge of Software Development Life Cycle (SDLC), \nTesting Techniques, Defect Life Cycle, and Testing Types. Skilled in both Manual and \nAutomationTesting,withhands -onprojectexperience.SeekinganopportunitytoapplyQAskillsto ensure software \nquality, efficiency, and reliability while contributing to organizati onal success.  \n \n \nEDUCATION  \nB.TechinElectricalandElectronicsEngineering,AnuragUniversity(2022 -2025) -CGPA:6.44 Diploma in \nElectrical and Electronics Engineering, VMR Polytechnic Institution (2019 - 2022) - CGPA: 7.5  \nSSC,Rao’s(EM)HighSchool(2019) -GPA: 9.0 \n \n \nSKILLS \n \nProgramming:Python,C,Java,JavaScript \nDatabase: MySQL, DBMS  \nWebTechnologies:HTML, CSS \nOfficeTools:MS -Office,Excel,PowerPoint,Windows Server  \nSoftSkills:TimeManagement,ProblemSolving,Decision Making  \n \n \nPROJECTS  \nSecureBlockchainforAdmissionProcessinginEducational Institutions  \n• Hyderabad,India  |Jan 2024–Apr2024 - \n• Platform:HTML,Python, Django  \n• Contributedtotestingmodulesensuringsecurity,reliability,anddata validation.  \n• Designed and deployed a secure Django -based web platform to streamline admission processing \nfor educational institutions. - Integrated blockchain ledger technology to ensure immutability, \ntransparency, and tamper -proof storage of student data. - Developed role -based authentication \nsystems for enhanced a ccess control and data privacy. -Achieveda35%reductioninmanualerrors \nandincreasedstakeholdertrustin the admission process.  IoTDeveloper –HybridIoT -BasedHelmetforMinerSafety|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n•  Engineeredasafetyhelmetembedde dwithgassensors(CO,CH4,LPG),IRsensors, and GPS \ntracking modules.  \n•  DevelopedanAndroidmobileapplicationusingFlutterforreal -timemonitoringand instant \nhazard alerts.  \n• Integrated panic alert functionality to automatically notify authorities via email during \nemer gencies. -Enhancedworkersafetyprotocolsbyenablinglivehazarddetectionand location -based \ntracking.  \n \nHomeAutomationProject|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n• Integrated smartdevicesusingWi -Fi, Bluetooth,Zigbee,and Z -Waveforcentralized  control of \nlighting, climate, security, and appliances.  CERTIFICATIONS  \n• Basicsof Python –Infosys Springboard  \n• FundamentalsofPython –Infosys Springboard  \n• Matlab Simulation  \n• HybridVehicle –Corizo  \n \n \nINTERESTS  \nListeningtoMusic,Travelling, Dancing  \n \n \nLANGUAGES  \nEnglish,Telugu, Hindi  \n \n \nDECLARATION  \nIherebydeclarethatthedetailsabovearecorrectandtruetothebestofmy  knowledge.','2025-09-16 09:57:48.338903',11),
+(11,'resumes/pooja.dox_resume.pdf',NULL,'2025-09-16 09:58:03.072657',11),
+(12,'resumes/SRI_HARSHA_RESUME_FULL_STACK_7imA7TZ.pdf','MERUGUSRI HARSHA  \n+916305836616   ■Hyderabad  \nlinkedin.com   ■merugusriharshastudy@gmail.com  \n \n \nOBJECTIVE  \nAspiring Software Test Engineer with strong knowledge of Software Development Life Cycle (SDLC), \nTesting Techniques, Defect Life Cycle, and Testing Types. Skilled in both Manual and \nAutomationTesting,withhands -onprojectexperience.SeekinganopportunitytoapplyQAskillsto ensure software \nquality, efficiency, and reliability while contributing to organizati onal success.  \n \n \nEDUCATION  \nB.TechinElectricalandElectronicsEngineering,AnuragUniversity(2022 -2025) -CGPA:6.44 Diploma in \nElectrical and Electronics Engineering, VMR Polytechnic Institution (2019 - 2022) - CGPA: 7.5  \nSSC,Rao’s(EM)HighSchool(2019) -GPA: 9.0 \n \n \nSKILLS \n \nProgramming:Python,C,Java,JavaScript \nDatabase: MySQL, DBMS  \nWebTechnologies:HTML, CSS \nOfficeTools:MS -Office,Excel,PowerPoint,Windows Server  \nSoftSkills:TimeManagement,ProblemSolving,Decision Making  \n \n \nPROJECTS  \nSecureBlockchainforAdmissionProcessinginEducational Institutions  \n• Hyderabad,India  |Jan 2024–Apr2024 - \n• Platform:HTML,Python, Django  \n• Contributedtotestingmodulesensuringsecurity,reliability,anddata validation.  \n• Designed and deployed a secure Django -based web platform to streamline admission processing \nfor educational institutions. - Integrated blockchain ledger technology to ensure immutability, \ntransparency, and tamper -proof storage of student data. - Developed role -based authentication \nsystems for enhanced a ccess control and data privacy. -Achieveda35%reductioninmanualerrors \nandincreasedstakeholdertrustin the admission process.  IoTDeveloper –HybridIoT -BasedHelmetforMinerSafety|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n•  Engineeredasafetyhelmetembedde dwithgassensors(CO,CH4,LPG),IRsensors, and GPS \ntracking modules.  \n•  DevelopedanAndroidmobileapplicationusingFlutterforreal -timemonitoringand instant \nhazard alerts.  \n• Integrated panic alert functionality to automatically notify authorities via email during \nemer gencies. -Enhancedworkersafetyprotocolsbyenablinglivehazarddetectionand location -based \ntracking.  \n \nHomeAutomationProject|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n• Integrated smartdevicesusingWi -Fi, Bluetooth,Zigbee,and Z -Waveforcentralized  control of \nlighting, climate, security, and appliances.  CERTIFICATIONS  \n• Basicsof Python –Infosys Springboard  \n• FundamentalsofPython –Infosys Springboard  \n• Matlab Simulation  \n• HybridVehicle –Corizo  \n \n \nINTERESTS  \nListeningtoMusic,Travelling, Dancing  \n \n \nLANGUAGES  \nEnglish,Telugu, Hindi  \n \n \nDECLARATION  \nIherebydeclarethatthedetailsabovearecorrectandtruetothebestofmy  knowledge.','2025-09-16 10:00:53.086772',11),
+(13,'resumes/GUDUGUNDLA_DASARI_SAI_NIKITHA_2.pdf','GUDUGUNDLA DASARI SAI NIKITHA  \n    +(91) 8179543430          sainikitha433@g -mail.com     LINKEDIN     GitHub  \nOBJECTIVE  \nPassionate Front -end Developer with knowledge of Python, HTML, CSS, JavaScript \nand MYSQL  Hand on experience with real world projects and eager to apply \ntechnical experience in professional environment.  \nSKILLS   \nFront -end Languages          :    HTML, CSS, J avaScript  \nFrameworks                         :    React.js(Front -end), Django(Backend)  \nBackend Languages            :    Python, JavaScript  \nTools & Technologies        :     VS code, Git, GitHub, Debugging Tools  \nSoft Skills                           :     Problem Solving, Collaboration, Attention to detail           \nPROJEC TS \n1.Food Preparing Guide  : \n->Build a responsive food preparation website by using HTML, CSS and JavaScript \nensuring seamless navigation.  \n->Developed a front -end base project to showcase my ability, strength and projects  \nCERTIFICATES & ACHIVEMENTS  \nFront -End-development using HTML and CSS  :   Certificate   \nMERN stack application development              :    Certificate  \nAI governance application development                  :      Certificate  \nEDUCATION  \nBachelor of Technology (CSE/  AIML)                                           (Expected)  2022 -2026  \nSt. Mary’s groups of institutions Guntur for women                           percentage  : 70%  \nMathematics physics chemistry (MPC)                                                           2020 -2022  \nAP Model jr. collage & School                                                            percentage : 80%  DECLARATION  \nI hear by declare that all the information menstioned above is true to th e best of My \nknowledge and belief.                                                                                               \nG.D. SaiNikitha  \nSignature:','2025-09-16 10:01:09.032677',11),
+(14,'resumes/GOPI_Resume.pdf','RESUME   \n \nGOPI  KRISHNA  GANIPISETTY  \n \nPhone:  9701987804  \n \nEmail:  gopikrishnaganipisetty1996@gmail.com  \n \nCAREER  OBJECTIVE  \nIntended  to build a  carrier  in a leading  organization which  gives  me an opportunity  to work  on \na challenging  task and also helps  me to  improve  myself.  \nWORK  EXPERIENCE  \n \n□ Worked  as a Corporate Trainer In Verion Infotech  Pvt Ltd. from  June 2019 to Sep \n2022 . \n□ Working  as a Corporate Trainer In Venkat Innovative Projects  Pvt Ltd. from  Oct 2022  \nSOFTWARE  KNOWLEDGE  \n□ PYTHON  \n□ Java Basics  \n \nPROFESSIONAL  SUMMARY  \n□ I have extensive experience in data science, specializing in delivering hands -on training on machine \nlearning, analytics, and AI. Skilled in translating complex data concepts into practical applications for \nbusiness success.  \n□ Development of Standalone Application, Web Application by using Python.  \n□ I have done I nternship programs in Mallareddy Group of Inst itutions,Anurag group of Collges,st. \nFrancis College For Women.  \nPROJECTS  I HAD  INVOLVED  IN \n1. Python Trainings.  \n2. Django,  Blockchain,  NLP Projects.  \nACADEMIC  PROFILE  \n \nQualification  University / Board  \nExams  Passed  Institution  Percentage  Year  of \npassing  \nB. Tech  \n(Computer \nScience \nEngineering ) Jawaharlal Nehru  \nTechnological University  \nkakinada  Chebrolu  \nEngineering  \ncollege  \n(Guntur)  73.4%  2019 \nDiploma in \nComputer        \nScience \nEngineering  State  Board  of Technical  \nEducation  (AP) Chebrolu  \nEngineering  \ncollege  \n(Guntur)  74.3%  2016 \nSecondary School  \nEducation  Board of Secondary  \nEducation  (AP) ZPHS  \n(Gannavaram)  7.2%  2013  PERSONAL  DETAILS  \n \n❖ Name : Ganipisetty  Gopi  krishna  \n❖ Father’s  name  : Srinivasa  Rao \n❖ Date of  Birth  : 04/03/1996  \n❖ Marital  status  : Single  \n❖ Languages  Known  : English,  Telugu &  Hindi  \n❖ Nationality  : Indian  \n❖ Address  : 3-35, Last Line,  Chimatavaripalem,  \nYeddanapudi,Prakasam -523169,  \nAndhra  Pradesh,  India.  \nDECLARATION  \n \nI hereby  assure that  all the details  furnished  above  are true to the  best of my knowledge  and \nbelief.  \n \nPlace  : Hyderabad  \nDate  : SIGNATURE','2025-09-16 10:02:03.224520',11),
+(15,'resumes/SRI_HARSHA_RESUME_FULL_STACK_3B6AqUa.pdf','MERUGUSRI HARSHA  \n+916305836616   ■Hyderabad  \nlinkedin.com   ■merugusriharshastudy@gmail.com  \n \n \nOBJECTIVE  \nAspiring Software Test Engineer with strong knowledge of Software Development Life Cycle (SDLC), \nTesting Techniques, Defect Life Cycle, and Testing Types. Skilled in both Manual and \nAutomationTesting,withhands -onprojectexperience.SeekinganopportunitytoapplyQAskillsto ensure software \nquality, efficiency, and reliability while contributing to organizati onal success.  \n \n \nEDUCATION  \nB.TechinElectricalandElectronicsEngineering,AnuragUniversity(2022 -2025) -CGPA:6.44 Diploma in \nElectrical and Electronics Engineering, VMR Polytechnic Institution (2019 - 2022) - CGPA: 7.5  \nSSC,Rao’s(EM)HighSchool(2019) -GPA: 9.0 \n \n \nSKILLS \n \nProgramming:Python,C,Java,JavaScript \nDatabase: MySQL, DBMS  \nWebTechnologies:HTML, CSS \nOfficeTools:MS -Office,Excel,PowerPoint,Windows Server  \nSoftSkills:TimeManagement,ProblemSolving,Decision Making  \n \n \nPROJECTS  \nSecureBlockchainforAdmissionProcessinginEducational Institutions  \n• Hyderabad,India  |Jan 2024–Apr2024 - \n• Platform:HTML,Python, Django  \n• Contributedtotestingmodulesensuringsecurity,reliability,anddata validation.  \n• Designed and deployed a secure Django -based web platform to streamline admission processing \nfor educational institutions. - Integrated blockchain ledger technology to ensure immutability, \ntransparency, and tamper -proof storage of student data. - Developed role -based authentication \nsystems for enhanced a ccess control and data privacy. -Achieveda35%reductioninmanualerrors \nandincreasedstakeholdertrustin the admission process.  IoTDeveloper –HybridIoT -BasedHelmetforMinerSafety|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n•  Engineeredasafetyhelmetembedde dwithgassensors(CO,CH4,LPG),IRsensors, and GPS \ntracking modules.  \n•  DevelopedanAndroidmobileapplicationusingFlutterforreal -timemonitoringand instant \nhazard alerts.  \n• Integrated panic alert functionality to automatically notify authorities via email during \nemer gencies. -Enhancedworkersafetyprotocolsbyenablinglivehazarddetectionand location -based \ntracking.  \n \nHomeAutomationProject|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n• Integrated smartdevicesusingWi -Fi, Bluetooth,Zigbee,and Z -Waveforcentralized  control of \nlighting, climate, security, and appliances.  CERTIFICATIONS  \n• Basicsof Python –Infosys Springboard  \n• FundamentalsofPython –Infosys Springboard  \n• Matlab Simulation  \n• HybridVehicle –Corizo  \n \n \nINTERESTS  \nListeningtoMusic,Travelling, Dancing  \n \n \nLANGUAGES  \nEnglish,Telugu, Hindi  \n \n \nDECLARATION  \nIherebydeclarethatthedetailsabovearecorrectandtruetothebestofmy  knowledge.','2025-09-16 10:27:06.202785',11),
+(16,'resumes/GOPI_Resume_jwkHi5v.pdf','RESUME   \n \nGOPI  KRISHNA  GANIPISETTY  \n \nPhone:  9701987804  \n \nEmail:  gopikrishnaganipisetty1996@gmail.com  \n \nCAREER  OBJECTIVE  \nIntended  to build a  carrier  in a leading  organization which  gives  me an opportunity  to work  on \na challenging  task and also helps  me to  improve  myself.  \nWORK  EXPERIENCE  \n \n□ Worked  as a Corporate Trainer In Verion Infotech  Pvt Ltd. from  June 2019 to Sep \n2022 . \n□ Working  as a Corporate Trainer In Venkat Innovative Projects  Pvt Ltd. from  Oct 2022  \nSOFTWARE  KNOWLEDGE  \n□ PYTHON  \n□ Java Basics  \n \nPROFESSIONAL  SUMMARY  \n□ I have extensive experience in data science, specializing in delivering hands -on training on machine \nlearning, analytics, and AI. Skilled in translating complex data concepts into practical applications for \nbusiness success.  \n□ Development of Standalone Application, Web Application by using Python.  \n□ I have done I nternship programs in Mallareddy Group of Inst itutions,Anurag group of Collges,st. \nFrancis College For Women.  \nPROJECTS  I HAD  INVOLVED  IN \n1. Python Trainings.  \n2. Django,  Blockchain,  NLP Projects.  \nACADEMIC  PROFILE  \n \nQualification  University / Board  \nExams  Passed  Institution  Percentage  Year  of \npassing  \nB. Tech  \n(Computer \nScience \nEngineering ) Jawaharlal Nehru  \nTechnological University  \nkakinada  Chebrolu  \nEngineering  \ncollege  \n(Guntur)  73.4%  2019 \nDiploma in \nComputer        \nScience \nEngineering  State  Board  of Technical  \nEducation  (AP) Chebrolu  \nEngineering  \ncollege  \n(Guntur)  74.3%  2016 \nSecondary School  \nEducation  Board of Secondary  \nEducation  (AP) ZPHS  \n(Gannavaram)  7.2%  2013  PERSONAL  DETAILS  \n \n❖ Name : Ganipisetty  Gopi  krishna  \n❖ Father’s  name  : Srinivasa  Rao \n❖ Date of  Birth  : 04/03/1996  \n❖ Marital  status  : Single  \n❖ Languages  Known  : English,  Telugu &  Hindi  \n❖ Nationality  : Indian  \n❖ Address  : 3-35, Last Line,  Chimatavaripalem,  \nYeddanapudi,Prakasam -523169,  \nAndhra  Pradesh,  India.  \nDECLARATION  \n \nI hereby  assure that  all the details  furnished  above  are true to the  best of my knowledge  and \nbelief.  \n \nPlace  : Hyderabad  \nDate  : SIGNATURE','2025-09-16 10:34:16.640109',11),
+(17,'resumes/Gaddeti_Sandeep_2_CXA5cHz.pdf','GADDETI SANDEEP  \n9703413511  sanjaygeddati@gmail.com  Sandeep Gaddeti | LinkedIn  sanjay0geddati  \n________________________________ ________________________________ ___________   \nObjective: Motivated and detail -oriented Computer Science graduate (B.Tech in AIDS) with a strong \nfoundation in Python, Machine Learning, and Software Development. Seeking an entry -level Junior \nPython Developer  role to build scalable web applications using Django, REST APIs , and follow best \npractices of the software development life cycle (SDLC) . \n ________________________________ ________________________________ _________________   \nEducation:  \nB.Tech in AIDS, St.Mary’s Group of Institutions  \n2021 -2025 | 6.9/10  \n ________________________________ ________________________________ _________________   \nTechnical Skills  \nProgramming: Pytho n, C, Java, R   \nFrameworks & Libraries: Django, OpenCV , Scikit -learn, Pandas    \nWeb Development: HTML, CSS, REST APIs    \nDatabases: MySQL, SQLite, MongoDB, SQL   \nTesting & Concepts: Unit Testing, OOP (Object -Oriented Programming), Data Structures  \nTools & Version Control: Git, GitHub, VS Code, Docker    \nMethodologies: Agile, SDLC (Software Development Life Cycle)  \n ________________________________ ________________________________ _________________   \nAcademic / Personal Projects  \n  Title: Human Activity Recognition Using Deep Learning  \n- Built a real -time system that classifies human actions from video streams   \n- Integrated OpenCV with ONNX model and NumPy for efficient frame processing   \n- Achieved 85% accuracy on custom activity dataset   \n- Tech Stack: Python, OpenCV, ONNX, NumPy  \n ________________________________ ________________________________ _________________   \nInternships / Training  \n Software Developer Intern  \n Venkat Innovative Projects, Jan 2025 – Jun 2025   \n- Developed backend APIs using Django and MySQL   \n- Participated in daily stand -ups and code reviews with Agile team   \n- Automated data preprocessing for cli ent reports using Pandas  \n ________________________________ ________________________________ _________________   \nCertifications  \nDevOps Internship – SANVI Technologies (May –July 2023)   \nData Analytics & Visualization – Accenture (Forage Simulation, Sep 2024)   \nCrash Course on Python – Google via Coursera (Oct 2024)   \n ________________________________ ________________________________ _________________   \nAchievements / Extra -Curricular  \n 2nd Place – College Python Hackathon (2024)   \n Conducted a Workshop on “Python for Beginners” (2023)   \n Class Representative – Coordinated technical events and peer support   \n ________________________________ ________________________________ _________________   \nLanguages:  English  (Fluent), Telugu (N ative) , Hindi  (Conversatio nal)','2025-09-16 10:34:46.703081',11),
+(18,'resumes/GUDUGUNDLA_DASARI_SAI_NIKITHA_2_Gou1YrS.pdf','GUDUGUNDLA DASARI SAI NIKITHA  \n    +(91) 8179543430          sainikitha433@g -mail.com     LINKEDIN     GitHub  \nOBJECTIVE  \nPassionate Front -end Developer with knowledge of Python, HTML, CSS, JavaScript \nand MYSQL  Hand on experience with real world projects and eager to apply \ntechnical experience in professional environment.  \nSKILLS   \nFront -end Languages          :    HTML, CSS, J avaScript  \nFrameworks                         :    React.js(Front -end), Django(Backend)  \nBackend Languages            :    Python, JavaScript  \nTools & Technologies        :     VS code, Git, GitHub, Debugging Tools  \nSoft Skills                           :     Problem Solving, Collaboration, Attention to detail           \nPROJEC TS \n1.Food Preparing Guide  : \n->Build a responsive food preparation website by using HTML, CSS and JavaScript \nensuring seamless navigation.  \n->Developed a front -end base project to showcase my ability, strength and projects  \nCERTIFICATES & ACHIVEMENTS  \nFront -End-development using HTML and CSS  :   Certificate   \nMERN stack application development              :    Certificate  \nAI governance application development                  :      Certificate  \nEDUCATION  \nBachelor of Technology (CSE/  AIML)                                           (Expected)  2022 -2026  \nSt. Mary’s groups of institutions Guntur for women                           percentage  : 70%  \nMathematics physics chemistry (MPC)                                                           2020 -2022  \nAP Model jr. collage & School                                                            percentage : 80%  DECLARATION  \nI hear by declare that all the information menstioned above is true to th e best of My \nknowledge and belief.                                                                                               \nG.D. SaiNikitha  \nSignature:','2025-09-16 10:46:22.526095',11),
+(19,'resumes/Gaddeti_Sandeep_2_3R6kYoV.pdf','GADDETI SANDEEP  \n9703413511  sanjaygeddati@gmail.com  Sandeep Gaddeti | LinkedIn  sanjay0geddati  \n________________________________ ________________________________ ___________   \nObjective: Motivated and detail -oriented Computer Science graduate (B.Tech in AIDS) with a strong \nfoundation in Python, Machine Learning, and Software Development. Seeking an entry -level Junior \nPython Developer  role to build scalable web applications using Django, REST APIs , and follow best \npractices of the software development life cycle (SDLC) . \n ________________________________ ________________________________ _________________   \nEducation:  \nB.Tech in AIDS, St.Mary’s Group of Institutions  \n2021 -2025 | 6.9/10  \n ________________________________ ________________________________ _________________   \nTechnical Skills  \nProgramming: Pytho n, C, Java, R   \nFrameworks & Libraries: Django, OpenCV , Scikit -learn, Pandas    \nWeb Development: HTML, CSS, REST APIs    \nDatabases: MySQL, SQLite, MongoDB, SQL   \nTesting & Concepts: Unit Testing, OOP (Object -Oriented Programming), Data Structures  \nTools & Version Control: Git, GitHub, VS Code, Docker    \nMethodologies: Agile, SDLC (Software Development Life Cycle)  \n ________________________________ ________________________________ _________________   \nAcademic / Personal Projects  \n  Title: Human Activity Recognition Using Deep Learning  \n- Built a real -time system that classifies human actions from video streams   \n- Integrated OpenCV with ONNX model and NumPy for efficient frame processing   \n- Achieved 85% accuracy on custom activity dataset   \n- Tech Stack: Python, OpenCV, ONNX, NumPy  \n ________________________________ ________________________________ _________________   \nInternships / Training  \n Software Developer Intern  \n Venkat Innovative Projects, Jan 2025 – Jun 2025   \n- Developed backend APIs using Django and MySQL   \n- Participated in daily stand -ups and code reviews with Agile team   \n- Automated data preprocessing for cli ent reports using Pandas  \n ________________________________ ________________________________ _________________   \nCertifications  \nDevOps Internship – SANVI Technologies (May –July 2023)   \nData Analytics & Visualization – Accenture (Forage Simulation, Sep 2024)   \nCrash Course on Python – Google via Coursera (Oct 2024)   \n ________________________________ ________________________________ _________________   \nAchievements / Extra -Curricular  \n 2nd Place – College Python Hackathon (2024)   \n Conducted a Workshop on “Python for Beginners” (2023)   \n Class Representative – Coordinated technical events and peer support   \n ________________________________ ________________________________ _________________   \nLanguages:  English  (Fluent), Telugu (N ative) , Hindi  (Conversatio nal)','2025-09-16 10:52:47.338899',11),
+(20,'resumes/Gaddeti_Sandeep_2_nfg2D4R.pdf','GADDETI SANDEEP  \n9703413511  sanjaygeddati@gmail.com  Sandeep Gaddeti | LinkedIn  sanjay0geddati  \n________________________________ ________________________________ ___________   \nObjective: Motivated and detail -oriented Computer Science graduate (B.Tech in AIDS) with a strong \nfoundation in Python, Machine Learning, and Software Development. Seeking an entry -level Junior \nPython Developer  role to build scalable web applications using Django, REST APIs , and follow best \npractices of the software development life cycle (SDLC) . \n ________________________________ ________________________________ _________________   \nEducation:  \nB.Tech in AIDS, St.Mary’s Group of Institutions  \n2021 -2025 | 6.9/10  \n ________________________________ ________________________________ _________________   \nTechnical Skills  \nProgramming: Pytho n, C, Java, R   \nFrameworks & Libraries: Django, OpenCV , Scikit -learn, Pandas    \nWeb Development: HTML, CSS, REST APIs    \nDatabases: MySQL, SQLite, MongoDB, SQL   \nTesting & Concepts: Unit Testing, OOP (Object -Oriented Programming), Data Structures  \nTools & Version Control: Git, GitHub, VS Code, Docker    \nMethodologies: Agile, SDLC (Software Development Life Cycle)  \n ________________________________ ________________________________ _________________   \nAcademic / Personal Projects  \n  Title: Human Activity Recognition Using Deep Learning  \n- Built a real -time system that classifies human actions from video streams   \n- Integrated OpenCV with ONNX model and NumPy for efficient frame processing   \n- Achieved 85% accuracy on custom activity dataset   \n- Tech Stack: Python, OpenCV, ONNX, NumPy  \n ________________________________ ________________________________ _________________   \nInternships / Training  \n Software Developer Intern  \n Venkat Innovative Projects, Jan 2025 – Jun 2025   \n- Developed backend APIs using Django and MySQL   \n- Participated in daily stand -ups and code reviews with Agile team   \n- Automated data preprocessing for cli ent reports using Pandas  \n ________________________________ ________________________________ _________________   \nCertifications  \nDevOps Internship – SANVI Technologies (May –July 2023)   \nData Analytics & Visualization – Accenture (Forage Simulation, Sep 2024)   \nCrash Course on Python – Google via Coursera (Oct 2024)   \n ________________________________ ________________________________ _________________   \nAchievements / Extra -Curricular  \n 2nd Place – College Python Hackathon (2024)   \n Conducted a Workshop on “Python for Beginners” (2023)   \n Class Representative – Coordinated technical events and peer support   \n ________________________________ ________________________________ _________________   \nLanguages:  English  (Fluent), Telugu (N ative) , Hindi  (Conversatio nal)','2025-09-16 10:59:24.675923',12),
+(21,'resumes/SRI_HARSHA_RESUME_FULL_STACK_o6J3xAc.pdf','MERUGUSRI HARSHA  \n+916305836616   ■Hyderabad  \nlinkedin.com   ■merugusriharshastudy@gmail.com  \n \n \nOBJECTIVE  \nAspiring Software Test Engineer with strong knowledge of Software Development Life Cycle (SDLC), \nTesting Techniques, Defect Life Cycle, and Testing Types. Skilled in both Manual and \nAutomationTesting,withhands -onprojectexperience.SeekinganopportunitytoapplyQAskillsto ensure software \nquality, efficiency, and reliability while contributing to organizati onal success.  \n \n \nEDUCATION  \nB.TechinElectricalandElectronicsEngineering,AnuragUniversity(2022 -2025) -CGPA:6.44 Diploma in \nElectrical and Electronics Engineering, VMR Polytechnic Institution (2019 - 2022) - CGPA: 7.5  \nSSC,Rao’s(EM)HighSchool(2019) -GPA: 9.0 \n \n \nSKILLS \n \nProgramming:Python,C,Java,JavaScript \nDatabase: MySQL, DBMS  \nWebTechnologies:HTML, CSS \nOfficeTools:MS -Office,Excel,PowerPoint,Windows Server  \nSoftSkills:TimeManagement,ProblemSolving,Decision Making  \n \n \nPROJECTS  \nSecureBlockchainforAdmissionProcessinginEducational Institutions  \n• Hyderabad,India  |Jan 2024–Apr2024 - \n• Platform:HTML,Python, Django  \n• Contributedtotestingmodulesensuringsecurity,reliability,anddata validation.  \n• Designed and deployed a secure Django -based web platform to streamline admission processing \nfor educational institutions. - Integrated blockchain ledger technology to ensure immutability, \ntransparency, and tamper -proof storage of student data. - Developed role -based authentication \nsystems for enhanced a ccess control and data privacy. -Achieveda35%reductioninmanualerrors \nandincreasedstakeholdertrustin the admission process.  IoTDeveloper –HybridIoT -BasedHelmetforMinerSafety|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n•  Engineeredasafetyhelmetembedde dwithgassensors(CO,CH4,LPG),IRsensors, and GPS \ntracking modules.  \n•  DevelopedanAndroidmobileapplicationusingFlutterforreal -timemonitoringand instant \nhazard alerts.  \n• Integrated panic alert functionality to automatically notify authorities via email during \nemer gencies. -Enhancedworkersafetyprotocolsbyenablinglivehazarddetectionand location -based \ntracking.  \n \nHomeAutomationProject|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n• Integrated smartdevicesusingWi -Fi, Bluetooth,Zigbee,and Z -Waveforcentralized  control of \nlighting, climate, security, and appliances.  CERTIFICATIONS  \n• Basicsof Python –Infosys Springboard  \n• FundamentalsofPython –Infosys Springboard  \n• Matlab Simulation  \n• HybridVehicle –Corizo  \n \n \nINTERESTS  \nListeningtoMusic,Travelling, Dancing  \n \n \nLANGUAGES  \nEnglish,Telugu, Hindi  \n \n \nDECLARATION  \nIherebydeclarethatthedetailsabovearecorrectandtruetothebestofmy  knowledge.','2025-09-16 11:06:21.487922',12),
+(22,'resumes/SRI_HARSHA_RESUME_FULL_STACK_Bu8BTpk.pdf','MERUGUSRI HARSHA  \n+916305836616   ■Hyderabad  \nlinkedin.com   ■merugusriharshastudy@gmail.com  \n \n \nOBJECTIVE  \nAspiring Software Test Engineer with strong knowledge of Software Development Life Cycle (SDLC), \nTesting Techniques, Defect Life Cycle, and Testing Types. Skilled in both Manual and \nAutomationTesting,withhands -onprojectexperience.SeekinganopportunitytoapplyQAskillsto ensure software \nquality, efficiency, and reliability while contributing to organizati onal success.  \n \n \nEDUCATION  \nB.TechinElectricalandElectronicsEngineering,AnuragUniversity(2022 -2025) -CGPA:6.44 Diploma in \nElectrical and Electronics Engineering, VMR Polytechnic Institution (2019 - 2022) - CGPA: 7.5  \nSSC,Rao’s(EM)HighSchool(2019) -GPA: 9.0 \n \n \nSKILLS \n \nProgramming:Python,C,Java,JavaScript \nDatabase: MySQL, DBMS  \nWebTechnologies:HTML, CSS \nOfficeTools:MS -Office,Excel,PowerPoint,Windows Server  \nSoftSkills:TimeManagement,ProblemSolving,Decision Making  \n \n \nPROJECTS  \nSecureBlockchainforAdmissionProcessinginEducational Institutions  \n• Hyderabad,India  |Jan 2024–Apr2024 - \n• Platform:HTML,Python, Django  \n• Contributedtotestingmodulesensuringsecurity,reliability,anddata validation.  \n• Designed and deployed a secure Django -based web platform to streamline admission processing \nfor educational institutions. - Integrated blockchain ledger technology to ensure immutability, \ntransparency, and tamper -proof storage of student data. - Developed role -based authentication \nsystems for enhanced a ccess control and data privacy. -Achieveda35%reductioninmanualerrors \nandincreasedstakeholdertrustin the admission process.  IoTDeveloper –HybridIoT -BasedHelmetforMinerSafety|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n•  Engineeredasafetyhelmetembedde dwithgassensors(CO,CH4,LPG),IRsensors, and GPS \ntracking modules.  \n•  DevelopedanAndroidmobileapplicationusingFlutterforreal -timemonitoringand instant \nhazard alerts.  \n• Integrated panic alert functionality to automatically notify authorities via email during \nemer gencies. -Enhancedworkersafetyprotocolsbyenablinglivehazarddetectionand location -based \ntracking.  \n \nHomeAutomationProject|AnuragUniversity | \n• Hyderabad,India  |Aug2023 – Dec2023– \n• Integrated smartdevicesusingWi -Fi, Bluetooth,Zigbee,and Z -Waveforcentralized  control of \nlighting, climate, security, and appliances.  CERTIFICATIONS  \n• Basicsof Python –Infosys Springboard  \n• FundamentalsofPython –Infosys Springboard  \n• Matlab Simulation  \n• HybridVehicle –Corizo  \n \n \nINTERESTS  \nListeningtoMusic,Travelling, Dancing  \n \n \nLANGUAGES  \nEnglish,Telugu, Hindi  \n \n \nDECLARATION  \nIherebydeclarethatthedetailsabovearecorrectandtruetothebestofmy  knowledge.','2025-09-16 11:07:45.973413',12),
+(23,'resumes/GUDUGUNDLA_DASARI_SAI_NIKITHA_2_bCPVbv9.pdf','GUDUGUNDLA DASARI SAI NIKITHA  \n    +(91) 8179543430          sainikitha433@g -mail.com     LINKEDIN     GitHub  \nOBJECTIVE  \nPassionate Front -end Developer with knowledge of Python, HTML, CSS, JavaScript \nand MYSQL  Hand on experience with real world projects and eager to apply \ntechnical experience in professional environment.  \nSKILLS   \nFront -end Languages          :    HTML, CSS, J avaScript  \nFrameworks                         :    React.js(Front -end), Django(Backend)  \nBackend Languages            :    Python, JavaScript  \nTools & Technologies        :     VS code, Git, GitHub, Debugging Tools  \nSoft Skills                           :     Problem Solving, Collaboration, Attention to detail           \nPROJEC TS \n1.Food Preparing Guide  : \n->Build a responsive food preparation website by using HTML, CSS and JavaScript \nensuring seamless navigation.  \n->Developed a front -end base project to showcase my ability, strength and projects  \nCERTIFICATES & ACHIVEMENTS  \nFront -End-development using HTML and CSS  :   Certificate   \nMERN stack application development              :    Certificate  \nAI governance application development                  :      Certificate  \nEDUCATION  \nBachelor of Technology (CSE/  AIML)                                           (Expected)  2022 -2026  \nSt. Mary’s groups of institutions Guntur for women                           percentage  : 70%  \nMathematics physics chemistry (MPC)                                                           2020 -2022  \nAP Model jr. collage & School                                                            percentage : 80%  DECLARATION  \nI hear by declare that all the information menstioned above is true to th e best of My \nknowledge and belief.                                                                                               \nG.D. SaiNikitha  \nSignature:','2025-09-16 11:16:17.866534',13),
+(24,'resumes/Gaddeti_Sandeep_2_jWso4MY.pdf','GADDETI SANDEEP  \n9703413511  sanjaygeddati@gmail.com  Sandeep Gaddeti | LinkedIn  sanjay0geddati  \n________________________________ ________________________________ ___________   \nObjective: Motivated and detail -oriented Computer Science graduate (B.Tech in AIDS) with a strong \nfoundation in Python, Machine Learning, and Software Development. Seeking an entry -level Junior \nPython Developer  role to build scalable web applications using Django, REST APIs , and follow best \npractices of the software development life cycle (SDLC) . \n ________________________________ ________________________________ _________________   \nEducation:  \nB.Tech in AIDS, St.Mary’s Group of Institutions  \n2021 -2025 | 6.9/10  \n ________________________________ ________________________________ _________________   \nTechnical Skills  \nProgramming: Pytho n, C, Java, R   \nFrameworks & Libraries: Django, OpenCV , Scikit -learn, Pandas    \nWeb Development: HTML, CSS, REST APIs    \nDatabases: MySQL, SQLite, MongoDB, SQL   \nTesting & Concepts: Unit Testing, OOP (Object -Oriented Programming), Data Structures  \nTools & Version Control: Git, GitHub, VS Code, Docker    \nMethodologies: Agile, SDLC (Software Development Life Cycle)  \n ________________________________ ________________________________ _________________   \nAcademic / Personal Projects  \n  Title: Human Activity Recognition Using Deep Learning  \n- Built a real -time system that classifies human actions from video streams   \n- Integrated OpenCV with ONNX model and NumPy for efficient frame processing   \n- Achieved 85% accuracy on custom activity dataset   \n- Tech Stack: Python, OpenCV, ONNX, NumPy  \n ________________________________ ________________________________ _________________   \nInternships / Training  \n Software Developer Intern  \n Venkat Innovative Projects, Jan 2025 – Jun 2025   \n- Developed backend APIs using Django and MySQL   \n- Participated in daily stand -ups and code reviews with Agile team   \n- Automated data preprocessing for cli ent reports using Pandas  \n ________________________________ ________________________________ _________________   \nCertifications  \nDevOps Internship – SANVI Technologies (May –July 2023)   \nData Analytics & Visualization – Accenture (Forage Simulation, Sep 2024)   \nCrash Course on Python – Google via Coursera (Oct 2024)   \n ________________________________ ________________________________ _________________   \nAchievements / Extra -Curricular  \n 2nd Place – College Python Hackathon (2024)   \n Conducted a Workshop on “Python for Beginners” (2023)   \n Class Representative – Coordinated technical events and peer support   \n ________________________________ ________________________________ _________________   \nLanguages:  English  (Fluent), Telugu (N ative) , Hindi  (Conversatio nal)','2025-09-16 11:26:40.431447',13),
+(25,'resumes/Gaddeti_Sandeep_2_ki9hWMv.pdf','GADDETI SANDEEP  \n9703413511  sanjaygeddati@gmail.com  Sandeep Gaddeti | LinkedIn  sanjay0geddati  \n________________________________ ________________________________ ___________   \nObjective: Motivated and detail -oriented Computer Science graduate (B.Tech in AIDS) with a strong \nfoundation in Python, Machine Learning, and Software Development. Seeking an entry -level Junior \nPython Developer  role to build scalable web applications using Django, REST APIs , and follow best \npractices of the software development life cycle (SDLC) . \n ________________________________ ________________________________ _________________   \nEducation:  \nB.Tech in AIDS, St.Mary’s Group of Institutions  \n2021 -2025 | 6.9/10  \n ________________________________ ________________________________ _________________   \nTechnical Skills  \nProgramming: Pytho n, C, Java, R   \nFrameworks & Libraries: Django, OpenCV , Scikit -learn, Pandas    \nWeb Development: HTML, CSS, REST APIs    \nDatabases: MySQL, SQLite, MongoDB, SQL   \nTesting & Concepts: Unit Testing, OOP (Object -Oriented Programming), Data Structures  \nTools & Version Control: Git, GitHub, VS Code, Docker    \nMethodologies: Agile, SDLC (Software Development Life Cycle)  \n ________________________________ ________________________________ _________________   \nAcademic / Personal Projects  \n  Title: Human Activity Recognition Using Deep Learning  \n- Built a real -time system that classifies human actions from video streams   \n- Integrated OpenCV with ONNX model and NumPy for efficient frame processing   \n- Achieved 85% accuracy on custom activity dataset   \n- Tech Stack: Python, OpenCV, ONNX, NumPy  \n ________________________________ ________________________________ _________________   \nInternships / Training  \n Software Developer Intern  \n Venkat Innovative Projects, Jan 2025 – Jun 2025   \n- Developed backend APIs using Django and MySQL   \n- Participated in daily stand -ups and code reviews with Agile team   \n- Automated data preprocessing for cli ent reports using Pandas  \n ________________________________ ________________________________ _________________   \nCertifications  \nDevOps Internship – SANVI Technologies (May –July 2023)   \nData Analytics & Visualization – Accenture (Forage Simulation, Sep 2024)   \nCrash Course on Python – Google via Coursera (Oct 2024)   \n ________________________________ ________________________________ _________________   \nAchievements / Extra -Curricular  \n 2nd Place – College Python Hackathon (2024)   \n Conducted a Workshop on “Python for Beginners” (2023)   \n Class Representative – Coordinated technical events and peer support   \n ________________________________ ________________________________ _________________   \nLanguages:  English  (Fluent), Telugu (N ative) , Hindi  (Conversatio nal)','2025-09-16 11:34:05.810772',13),
+(26,'resumes/Sales_and_Marketing_Manager_Resume.pdf','','2025-09-16 11:37:31.568364',13),
+(27,'resumes/IT_Application_Programming_Resume.pdf','John Doe\n City, State | johndoe@email.com | +91 9876543210 | linkedin.com/in/johndoe | github.com/johndoe\nCareer Objective\nTo obtain a challenging position in IT Software Development and Application Programming where I\ncan utilize my technical knowledge, programming expertise, and problem-solving skills to contribute\nto the growth of the organization while enhancing my professional career.\nTechnical Skills\nProgramming Languages\nC, C++, Java, Python, JavaScript, C#, PHP\nWeb Technologies\nHTML5, CSS3, Bootstrap, React.js, Angular, Node.js\nDatabases\nMySQL, Oracle, MongoDB, PostgreSQL\nFrameworks & Tools\nDjango, Spring Boot, .NET, Express.js, Flask\nVersion Control\nGit, GitHub, GitLab\nCloud Platforms\nAWS, Microsoft Azure, Google Cloud\nOperating Systems\nWindows, Linux, macOS\nAcademic Qualification\nB.Tech in Computer Science & Engineering – XYZ University, 2024\nHigher Secondary (12th) – ABC Board, 2020\nSecondary (10th) – ABC Board, 2018\nProjects / Experience\n Emotion-Based Movie Recommendation System – Developed using Python (Django) and ML\nalgorithms; implemented sentiment analysis to recommend movies based on user mood.\n Online Student Management System – Created with Java and MySQL; designed responsive UI\nwith HTML, CSS, Bootstrap.\n Inventory Management Application – Full-stack project using React, Node.js, MongoDB for\nmanaging stock and reports.\n E-Commerce Web Application – Designed scalable shopping platform using Angular and Spring\nBoot with secure payment integration.\nCertifications\n Python for Everybody – Coursera\n Java Programming – Oracle Academy\n Web Development Bootcamp – Udemy\n AWS Cloud Practitioner Essentials – Amazon Web Services\nStrengths\n Strong logical and analytical skills\n Ability to learn new technologies quickly\n Team collaboration and leadership abilities\n Adaptability and problem-solving mindset\nDeclaration\nI hereby declare that the information provided above is true to the best of my knowledge and belief.\nPlace: _____________\nDate: _____________\nJohn Doe','2025-09-16 11:55:28.386497',13),
+(28,'resumes/Resume-Sample-1-Software-Engineer.pdf','. \nFIRST LAST \nSan Francisco,  California  94109 | (480) 123‐5689 | sampleresume@gmail.com  | linkedin.com/in /sampleresume  \n \nSUMMARY  \n \nAn analytical  and results‐driven software engineer with experience  in application  development,  scripting and coding, \nautomation,  web application  design, product testing and deployment,  UI testing, and requirements  gathering.   Proven \naptitude for implementing  innovative  solutions to streamline  and automate  processes,  enhance efficiency,  improve \ncustomer satisfaction,  and achieve financial savings. \n \nEDUCATION  \n \nUNIVERSITY  OF ARIZONA,  Tucson, Arizona \nM.S., Computer  Science, 2012 \nB.S.B.A.,  Management  Information  Systems,  2011 \n TECHNICAL  SKILLS  \n \nJavaScript:    ReactJS, AngularJS  1.x, ExpressJS,  NodeJS, jQuery, HTML/CSS  \nMobile:   React Native, ExponentJS  \nJava:   Spring, Maven \nDatabases:    MongoDB,  SQL \nBuild/Deploy:   Docker, Tomcat, Grunt, Heroku, CircleCI \n EXPERIENCE  \n \nWALMART,  INC., Bentonville,  Arkansas  \nProgrammer  Analyst, Call Center Engineering  Team, 2011‐2016 \n Architected  financial services hotline app for 8 countries  in Central and South America. \n Implemented  benefits hotline app rollout every year for US and Canada serving 1.4 million employees.  \n Optimized  manual application  tuning process with Java to fetch and process data, making process 20x faster. \n Connected  user‐facing web applications  with SQL DBs using Spring REST web services. \n Integrated  agent monitoring  system, improving  call center efficiency  by 30%. [Employee  of the Month ‐ Dec 2012] \n \nSOFTWARE  ENGINEERING  PROJECTS  \n \nPicoShell  ● Software  Engineer ● Code ● App \nCollaborative  coding platform with a linux terminal, code editor, file browser, chat window, and video collection.  \n Connected  users using Socket.io  to chat and see immediate  changes to collaborators’  code editor and terminal. \n Used Docker to emulate a UNIX environment  in browser with drag and drop file upload and file download.  \n Created an API for Docker container  control and NodeJS / ExpressJS  server with a MySQL DB for user data. \n Incorporated  YouTube API for seamless  programming  alongside  educational  videos. \n Built front‐end using ReactJS and uses states to control permissions.  \n \nTagMe ● Front‐End Engineer / DevOps ● Code ● App \nPhoto diary and photo organizer that uses photo‐recognition  APIs to tag and caption photos. \n Expanded  and refined functionality  of React Native codebase.  \n Implemented  search, geo‐tags, and content sort using ExponentJS  to improve UX. \n Configured  continuous  integration  using CircleCI and Heroku to streamline  build, test, and deployment.  \n Rapidly prototyped  and deployed  mobile app using Exponent  XDE. \n \nRoadtrip  Mood Music Generator  ● Software  Engineer ● Code \nSpotify playlist generator  based on time of day and weather forecast of any given roadtrip route. \n Integrated  OAuth authentication  with Spotify using PassportJS.  \n Generated  Spotify playlists tailored to user’s roadtrip route using Google Maps and Accuweather  forecast.','2025-09-16 11:56:25.902306',13),
+(29,'resumes/Sales_Resume_Advanced.pdf','Ananya Verma\n Delhi, India | ananya.verma@email.com | +91 9876543211 | linkedin.com/in/ananyaverma\nCareer Objective\nDynamic and results-driven Sales Professional with strong expertise in B2B/B2C sales, account\nmanagement, and digital marketing strategies. Seeking to leverage my skills in business\ndevelopment, market analysis, and customer success management to drive revenue growth and\nclient satisfaction for a progressive organization.\nCore Skills\nSales & Marketing\nB2B Sales, B2C Sales, Cold Calling, Inside Sales, Field Sales\nCRM & Tools\nSalesforce, HubSpot, Zoho CRM, Pipedrive, MS Dynamics\nDigital Marketing\nSEO, SEM, Google Ads, Social Media Marketing, Email Campaigns\nMarket Research\nCompetitor Analysis, Sales Forecasting, Market Segmentation\nBusiness Development\nLead Generation, Pipeline Management, Client Onboarding\nAnalytics & Reporting\nMS Excel (Pivot, VLOOKUP), Power BI, Google Analytics\nSoft Skills\nNegotiation, Communication, Team Leadership, Presentation Skills\nWork Experience\nSenior Sales Executive – GlobalTech Solutions (Jan 2021 – Present)\n Increased revenue by 35% YoY by developing tailored sales strategies.\n Managed enterprise accounts worth INR 50+ lakhs annually.\n Implemented CRM automation reducing lead response time by 40%.\n Mentored 5 junior sales associates, improving team target achievement rate by 20%.\nSales Associate – BrightFuture Pvt Ltd (Jul 2019 – Dec 2020)\n Achieved 150% of sales quota in Q3 2020 through proactive client engagement.\n Conducted 30+ product demos monthly, converting 60% into successful sales.\n Collaborated with marketing team on lead nurturing campaigns increasing MQL to SQL\nconversion by 25%.\nEducation\nMBA in Sales & Marketing – IIM Lucknow, 2019\nB.Com in Business Administration – Delhi University, 2017\nCertifications\n Advanced Sales Strategies – LinkedIn Learning\n Digital Marketing Specialist – Google Digital Garage\n Salesforce Sales Cloud Consultant – Salesforce Academy\n Effective Business Communication – Coursera\nStrengths\n Strong leadership and mentoring capabilities\n Proven record of exceeding sales quotas and revenue targets\n Ability to build and maintain long-term client relationships\n Adaptability to fast-changing business environments\n Strategic thinking and problem-solving mindset\nDeclaration\nI hereby declare that the information provided above is true to the best of my knowledge and belief.\nPlace: _____________\nDate: _____________\nAnanya Verma','2025-09-16 11:57:56.787332',13),
+(30,'resumes/Sales_Resume_Advanced_8Jt0y7l.pdf','Ananya Verma\n Delhi, India | ananya.verma@email.com | +91 9876543211 | linkedin.com/in/ananyaverma\nCareer Objective\nDynamic and results-driven Sales Professional with strong expertise in B2B/B2C sales, account\nmanagement, and digital marketing strategies. Seeking to leverage my skills in business\ndevelopment, market analysis, and customer success management to drive revenue growth and\nclient satisfaction for a progressive organization.\nCore Skills\nSales & Marketing\nB2B Sales, B2C Sales, Cold Calling, Inside Sales, Field Sales\nCRM & Tools\nSalesforce, HubSpot, Zoho CRM, Pipedrive, MS Dynamics\nDigital Marketing\nSEO, SEM, Google Ads, Social Media Marketing, Email Campaigns\nMarket Research\nCompetitor Analysis, Sales Forecasting, Market Segmentation\nBusiness Development\nLead Generation, Pipeline Management, Client Onboarding\nAnalytics & Reporting\nMS Excel (Pivot, VLOOKUP), Power BI, Google Analytics\nSoft Skills\nNegotiation, Communication, Team Leadership, Presentation Skills\nWork Experience\nSenior Sales Executive – GlobalTech Solutions (Jan 2021 – Present)\n Increased revenue by 35% YoY by developing tailored sales strategies.\n Managed enterprise accounts worth INR 50+ lakhs annually.\n Implemented CRM automation reducing lead response time by 40%.\n Mentored 5 junior sales associates, improving team target achievement rate by 20%.\nSales Associate – BrightFuture Pvt Ltd (Jul 2019 – Dec 2020)\n Achieved 150% of sales quota in Q3 2020 through proactive client engagement.\n Conducted 30+ product demos monthly, converting 60% into successful sales.\n Collaborated with marketing team on lead nurturing campaigns increasing MQL to SQL\nconversion by 25%.\nEducation\nMBA in Sales & Marketing – IIM Lucknow, 2019\nB.Com in Business Administration – Delhi University, 2017\nCertifications\n Advanced Sales Strategies – LinkedIn Learning\n Digital Marketing Specialist – Google Digital Garage\n Salesforce Sales Cloud Consultant – Salesforce Academy\n Effective Business Communication – Coursera\nStrengths\n Strong leadership and mentoring capabilities\n Proven record of exceeding sales quotas and revenue targets\n Ability to build and maintain long-term client relationships\n Adaptability to fast-changing business environments\n Strategic thinking and problem-solving mindset\nDeclaration\nI hereby declare that the information provided above is true to the best of my knowledge and belief.\nPlace: _____________\nDate: _____________\nAnanya Verma','2025-09-16 11:58:36.250991',13),
+(31,'resumes/Gaddeti_Sandeep_2_751XGsJ.pdf','GADDETI SANDEEP  \n9703413511  sanjaygeddati@gmail.com  Sandeep Gaddeti | LinkedIn  sanjay0geddati  \n________________________________ ________________________________ ___________   \nObjective: Motivated and detail -oriented Computer Science graduate (B.Tech in AIDS) with a strong \nfoundation in Python, Machine Learning, and Software Development. Seeking an entry -level Junior \nPython Developer  role to build scalable web applications using Django, REST APIs , and follow best \npractices of the software development life cycle (SDLC) . \n ________________________________ ________________________________ _________________   \nEducation:  \nB.Tech in AIDS, St.Mary’s Group of Institutions  \n2021 -2025 | 6.9/10  \n ________________________________ ________________________________ _________________   \nTechnical Skills  \nProgramming: Pytho n, C, Java, R   \nFrameworks & Libraries: Django, OpenCV , Scikit -learn, Pandas    \nWeb Development: HTML, CSS, REST APIs    \nDatabases: MySQL, SQLite, MongoDB, SQL   \nTesting & Concepts: Unit Testing, OOP (Object -Oriented Programming), Data Structures  \nTools & Version Control: Git, GitHub, VS Code, Docker    \nMethodologies: Agile, SDLC (Software Development Life Cycle)  \n ________________________________ ________________________________ _________________   \nAcademic / Personal Projects  \n  Title: Human Activity Recognition Using Deep Learning  \n- Built a real -time system that classifies human actions from video streams   \n- Integrated OpenCV with ONNX model and NumPy for efficient frame processing   \n- Achieved 85% accuracy on custom activity dataset   \n- Tech Stack: Python, OpenCV, ONNX, NumPy  \n ________________________________ ________________________________ _________________   \nInternships / Training  \n Software Developer Intern  \n Venkat Innovative Projects, Jan 2025 – Jun 2025   \n- Developed backend APIs using Django and MySQL   \n- Participated in daily stand -ups and code reviews with Agile team   \n- Automated data preprocessing for cli ent reports using Pandas  \n ________________________________ ________________________________ _________________   \nCertifications  \nDevOps Internship – SANVI Technologies (May –July 2023)   \nData Analytics & Visualization – Accenture (Forage Simulation, Sep 2024)   \nCrash Course on Python – Google via Coursera (Oct 2024)   \n ________________________________ ________________________________ _________________   \nAchievements / Extra -Curricular  \n 2nd Place – College Python Hackathon (2024)   \n Conducted a Workshop on “Python for Beginners” (2023)   \n Class Representative – Coordinated technical events and peer support   \n ________________________________ ________________________________ _________________   \nLanguages:  English  (Fluent), Telugu (N ative) , Hindi  (Conversatio nal)','2025-09-16 12:08:38.062531',13),
+(32,'resumes/Resume-Sample-1-Software-Engineer_wJuK0un.pdf','. \nFIRST LAST \nSan Francisco,  California  94109 | (480) 123‐5689 | sampleresume@gmail.com  | linkedin.com/in /sampleresume  \n \nSUMMARY  \n \nAn analytical  and results‐driven software engineer with experience  in application  development,  scripting and coding, \nautomation,  web application  design, product testing and deployment,  UI testing, and requirements  gathering.   Proven \naptitude for implementing  innovative  solutions to streamline  and automate  processes,  enhance efficiency,  improve \ncustomer satisfaction,  and achieve financial savings. \n \nEDUCATION  \n \nUNIVERSITY  OF ARIZONA,  Tucson, Arizona \nM.S., Computer  Science, 2012 \nB.S.B.A.,  Management  Information  Systems,  2011 \n TECHNICAL  SKILLS  \n \nJavaScript:    ReactJS, AngularJS  1.x, ExpressJS,  NodeJS, jQuery, HTML/CSS  \nMobile:   React Native, ExponentJS  \nJava:   Spring, Maven \nDatabases:    MongoDB,  SQL \nBuild/Deploy:   Docker, Tomcat, Grunt, Heroku, CircleCI \n EXPERIENCE  \n \nWALMART,  INC., Bentonville,  Arkansas  \nProgrammer  Analyst, Call Center Engineering  Team, 2011‐2016 \n Architected  financial services hotline app for 8 countries  in Central and South America. \n Implemented  benefits hotline app rollout every year for US and Canada serving 1.4 million employees.  \n Optimized  manual application  tuning process with Java to fetch and process data, making process 20x faster. \n Connected  user‐facing web applications  with SQL DBs using Spring REST web services. \n Integrated  agent monitoring  system, improving  call center efficiency  by 30%. [Employee  of the Month ‐ Dec 2012] \n \nSOFTWARE  ENGINEERING  PROJECTS  \n \nPicoShell  ● Software  Engineer ● Code ● App \nCollaborative  coding platform with a linux terminal, code editor, file browser, chat window, and video collection.  \n Connected  users using Socket.io  to chat and see immediate  changes to collaborators’  code editor and terminal. \n Used Docker to emulate a UNIX environment  in browser with drag and drop file upload and file download.  \n Created an API for Docker container  control and NodeJS / ExpressJS  server with a MySQL DB for user data. \n Incorporated  YouTube API for seamless  programming  alongside  educational  videos. \n Built front‐end using ReactJS and uses states to control permissions.  \n \nTagMe ● Front‐End Engineer / DevOps ● Code ● App \nPhoto diary and photo organizer that uses photo‐recognition  APIs to tag and caption photos. \n Expanded  and refined functionality  of React Native codebase.  \n Implemented  search, geo‐tags, and content sort using ExponentJS  to improve UX. \n Configured  continuous  integration  using CircleCI and Heroku to streamline  build, test, and deployment.  \n Rapidly prototyped  and deployed  mobile app using Exponent  XDE. \n \nRoadtrip  Mood Music Generator  ● Software  Engineer ● Code \nSpotify playlist generator  based on time of day and weather forecast of any given roadtrip route. \n Integrated  OAuth authentication  with Spotify using PassportJS.  \n Generated  Spotify playlists tailored to user’s roadtrip route using Google Maps and Accuweather  forecast.','2025-09-16 12:15:42.359612',13),
+(33,'resumes/Sales_Resume_Advanced_IwetqnO.pdf','Ananya Verma\n Delhi, India | ananya.verma@email.com | +91 9876543211 | linkedin.com/in/ananyaverma\nCareer Objective\nDynamic and results-driven Sales Professional with strong expertise in B2B/B2C sales, account\nmanagement, and digital marketing strategies. Seeking to leverage my skills in business\ndevelopment, market analysis, and customer success management to drive revenue growth and\nclient satisfaction for a progressive organization.\nCore Skills\nSales & Marketing\nB2B Sales, B2C Sales, Cold Calling, Inside Sales, Field Sales\nCRM & Tools\nSalesforce, HubSpot, Zoho CRM, Pipedrive, MS Dynamics\nDigital Marketing\nSEO, SEM, Google Ads, Social Media Marketing, Email Campaigns\nMarket Research\nCompetitor Analysis, Sales Forecasting, Market Segmentation\nBusiness Development\nLead Generation, Pipeline Management, Client Onboarding\nAnalytics & Reporting\nMS Excel (Pivot, VLOOKUP), Power BI, Google Analytics\nSoft Skills\nNegotiation, Communication, Team Leadership, Presentation Skills\nWork Experience\nSenior Sales Executive – GlobalTech Solutions (Jan 2021 – Present)\n Increased revenue by 35% YoY by developing tailored sales strategies.\n Managed enterprise accounts worth INR 50+ lakhs annually.\n Implemented CRM automation reducing lead response time by 40%.\n Mentored 5 junior sales associates, improving team target achievement rate by 20%.\nSales Associate – BrightFuture Pvt Ltd (Jul 2019 – Dec 2020)\n Achieved 150% of sales quota in Q3 2020 through proactive client engagement.\n Conducted 30+ product demos monthly, converting 60% into successful sales.\n Collaborated with marketing team on lead nurturing campaigns increasing MQL to SQL\nconversion by 25%.\nEducation\nMBA in Sales & Marketing – IIM Lucknow, 2019\nB.Com in Business Administration – Delhi University, 2017\nCertifications\n Advanced Sales Strategies – LinkedIn Learning\n Digital Marketing Specialist – Google Digital Garage\n Salesforce Sales Cloud Consultant – Salesforce Academy\n Effective Business Communication – Coursera\nStrengths\n Strong leadership and mentoring capabilities\n Proven record of exceeding sales quotas and revenue targets\n Ability to build and maintain long-term client relationships\n Adaptability to fast-changing business environments\n Strategic thinking and problem-solving mindset\nDeclaration\nI hereby declare that the information provided above is true to the best of my knowledge and belief.\nPlace: _____________\nDate: _____________\nAnanya Verma','2025-09-16 12:16:12.011619',13),
+(34,'resumes/Fresher_ERP_Resume_RahulMehta.pdf','Rahul Mehta\n Mumbai, India | rahul.mehta@email.com | +91 9876543215 | linkedin.com/in/rahulmehta\nCareer Objective\nAspiring ERP Consultant seeking to apply technical skills in SAP and Oracle ERP systems,\ncontributing to efficient business processes and gaining hands-on experience in enterprise software\nsolutions.\nTechnical Skills\nERP Systems\nSAP (FI, MM), Oracle ERP, Microsoft Dynamics\nProgramming & Tools\nSQL, PL/SQL, Excel, MS Office\nOther Skills\nBusiness Process Knowledge, Problem Solving, Analytical Thinking\nEducation\nB.Tech in Computer Science & Engineering – XYZ University, 2024\nHigher Secondary (12th) – ABC Board, 2020\nSecondary (10th) – ABC Board, 2018\nProjects\n ERP Implementation Simulation – Configured SAP FI/MM modules for a simulated company.\n Inventory Management using Oracle ERP – Developed basic reports using Oracle ERP modules.\n Academic ERP Project – Analyzed business processes and suggested ERP solutions.\nCertifications\n SAP ERP Essentials – Coursera\n Oracle ERP Fundamentals – Udemy\n Microsoft Dynamics 365 Basics – LinkedIn Learning\nStrengths\n Analytical and problem-solving skills\n Quick learner and adaptable\n Strong communication and team collaboration','2025-09-16 12:18:00.515555',13);
+
+/*Table structure for table `core_roadmapitem` */
+
+DROP TABLE IF EXISTS `core_roadmapitem`;
+
+CREATE TABLE `core_roadmapitem` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `week` int NOT NULL,
+  `topic` varchar(200) NOT NULL,
+  `hours` varchar(50) NOT NULL,
+  `resources` varchar(300) NOT NULL,
+  `verification` varchar(200) NOT NULL,
+  `status` tinyint(1) NOT NULL,
+  `job_id` bigint NOT NULL,
+  `user_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `core_roadmapitem_job_id_53236578_fk_core_job_id` (`job_id`),
+  KEY `core_roadmapitem_user_id_1566d930_fk_auth_user_id` (`user_id`),
+  CONSTRAINT `core_roadmapitem_job_id_53236578_fk_core_job_id` FOREIGN KEY (`job_id`) REFERENCES `core_job` (`id`),
+  CONSTRAINT `core_roadmapitem_user_id_1566d930_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `core_roadmapitem` */
+
+/*Table structure for table `core_skill` */
+
+DROP TABLE IF EXISTS `core_skill`;
+
+CREATE TABLE `core_skill` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `confidence_score` double NOT NULL,
+  `user_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `core_skill_user_id_abc430e4_fk_auth_user_id` (`user_id`),
+  CONSTRAINT `core_skill_user_id_abc430e4_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=52 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `core_skill` */
+
+insert  into `core_skill`(`id`,`name`,`confidence_score`,`user_id`) values 
+(1,'Git',0,8),
+(2,'CSS',0,8),
+(3,'Python',0,8),
+(4,'MySQL',0,8),
+(5,'HTML',0,8),
+(6,'Java',0,8),
+(7,'JavaScript',0,8),
+(8,'SQL',0,8),
+(9,'Django',0,8),
+(10,'React',0,8),
+(11,'Python',0,11),
+(12,'HTML',0,11),
+(13,'CSS',0,11),
+(14,'Django',0,11),
+(15,'Git',0,11),
+(16,'Java',0,11),
+(17,'MongoDB',0,11),
+(18,'SQL',0,11),
+(19,'MySQL',0,11),
+(20,'Excel',0,11),
+(21,'JavaScript',0,11),
+(22,'React',0,11),
+(23,'NLP',0,11),
+(24,'Git',0,12),
+(25,'Django',0,12),
+(26,'SQL',0,12),
+(27,'CSS',0,12),
+(28,'Python',0,12),
+(29,'Java',0,12),
+(30,'MongoDB',0,12),
+(31,'MySQL',0,12),
+(32,'HTML',0,12),
+(33,'Excel',0,12),
+(34,'JavaScript',0,12),
+(35,'Java',0,13),
+(36,'React',0,13),
+(37,'Python',0,13),
+(38,'Django',0,13),
+(39,'Git',0,13),
+(40,'CSS',0,13),
+(41,'MySQL',0,13),
+(42,'HTML',0,13),
+(43,'JavaScript',0,13),
+(44,'SQL',0,13),
+(45,'MongoDB',0,13),
+(46,'AWS',0,13),
+(47,'C++',0,13),
+(48,'PostgreSQL',0,13),
+(49,'Azure',0,13),
+(50,'Flask',0,13),
+(51,'Excel',0,13);
+
+/*Table structure for table `core_skillgap` */
+
+DROP TABLE IF EXISTS `core_skillgap`;
+
+CREATE TABLE `core_skillgap` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `missing_skills` longtext NOT NULL,
+  `job_id` bigint NOT NULL,
+  `user_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `core_skillgap_job_id_d8e13b78_fk_core_job_id` (`job_id`),
+  KEY `core_skillgap_user_id_589b3ef8_fk_auth_user_id` (`user_id`),
+  CONSTRAINT `core_skillgap_job_id_d8e13b78_fk_core_job_id` FOREIGN KEY (`job_id`) REFERENCES `core_job` (`id`),
+  CONSTRAINT `core_skillgap_user_id_589b3ef8_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `core_skillgap` */
+
+/*Table structure for table `core_userprofile` */
+
+DROP TABLE IF EXISTS `core_userprofile`;
+
+CREATE TABLE `core_userprofile` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `otp_verified` tinyint(1) NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `user_id` int NOT NULL,
+  `address` longtext,
+  `mobile` varchar(15) DEFAULT NULL,
+  `otp` varchar(6) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`),
+  CONSTRAINT `core_userprofile_user_id_5141ad90_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `core_userprofile` */
+
+insert  into `core_userprofile`(`id`,`otp_verified`,`created_at`,`user_id`,`address`,`mobile`,`otp`) values 
+(1,0,'2025-09-16 06:55:10.374912',3,NULL,NULL,NULL),
+(2,1,'2025-09-16 06:56:46.208236',4,'hyd','9701987804','119103'),
+(3,0,'2025-09-16 07:15:16.981494',5,'hyd','9701987804','134884'),
+(4,0,'2025-09-16 07:24:55.300473',6,'hyd','9701987804','752179'),
+(5,1,'2025-09-16 07:37:28.487441',7,'hyd','9701987804',NULL),
+(6,1,'2025-09-16 07:59:51.316630',8,'hyd','9701987804',NULL),
+(7,0,'2025-09-16 09:38:48.132020',9,'hyd','9701987804','752314'),
+(8,0,'2025-09-16 09:40:09.697539',10,'hyd','9701987804','985377'),
+(9,1,'2025-09-16 09:44:50.514401',11,'hyd','9701987804',NULL),
+(10,1,'2025-09-16 10:58:58.400768',12,'hyd','9701987804',NULL),
+(11,1,'2025-09-16 11:15:49.416478',13,'hyd','9701987804',NULL);
+
+/*Table structure for table `django_admin_log` */
+
+DROP TABLE IF EXISTS `django_admin_log`;
+
+CREATE TABLE `django_admin_log` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `action_time` datetime(6) NOT NULL,
+  `object_id` longtext,
+  `object_repr` varchar(200) NOT NULL,
+  `action_flag` smallint unsigned NOT NULL,
+  `change_message` longtext NOT NULL,
+  `content_type_id` int DEFAULT NULL,
+  `user_id` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `django_admin_log_content_type_id_c4bce8eb_fk_django_co` (`content_type_id`),
+  KEY `django_admin_log_user_id_c564eba6_fk_auth_user_id` (`user_id`),
+  CONSTRAINT `django_admin_log_content_type_id_c4bce8eb_fk_django_co` FOREIGN KEY (`content_type_id`) REFERENCES `django_content_type` (`id`),
+  CONSTRAINT `django_admin_log_user_id_c564eba6_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`),
+  CONSTRAINT `django_admin_log_chk_1` CHECK ((`action_flag` >= 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `django_admin_log` */
+
+/*Table structure for table `django_content_type` */
+
+DROP TABLE IF EXISTS `django_content_type`;
+
+CREATE TABLE `django_content_type` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `app_label` varchar(100) NOT NULL,
+  `model` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `django_content_type_app_label_model_76bd3d3b_uniq` (`app_label`,`model`)
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `django_content_type` */
+
+insert  into `django_content_type`(`id`,`app_label`,`model`) values 
+(1,'admin','logentry'),
+(3,'auth','group'),
+(2,'auth','permission'),
+(4,'auth','user'),
+(5,'contenttypes','contenttype'),
+(14,'core','feedback'),
+(7,'core','job'),
+(13,'core','recommendation'),
+(12,'core','resume'),
+(11,'core','roadmap'),
+(15,'core','roadmapitem'),
+(10,'core','skill'),
+(9,'core','skillgap'),
+(8,'core','userprofile'),
+(6,'sessions','session');
+
+/*Table structure for table `django_migrations` */
+
+DROP TABLE IF EXISTS `django_migrations`;
+
+CREATE TABLE `django_migrations` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `app` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `applied` datetime(6) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `django_migrations` */
+
+insert  into `django_migrations`(`id`,`app`,`name`,`applied`) values 
+(1,'contenttypes','0001_initial','2025-09-16 04:56:53.053522'),
+(2,'auth','0001_initial','2025-09-16 04:56:54.188624'),
+(3,'admin','0001_initial','2025-09-16 04:56:54.429894'),
+(4,'admin','0002_logentry_remove_auto_add','2025-09-16 04:56:54.445951'),
+(5,'admin','0003_logentry_add_action_flag_choices','2025-09-16 04:56:54.478639'),
+(6,'contenttypes','0002_remove_content_type_name','2025-09-16 04:56:54.661800'),
+(7,'auth','0002_alter_permission_name_max_length','2025-09-16 04:56:54.772201'),
+(8,'auth','0003_alter_user_email_max_length','2025-09-16 04:56:54.805191'),
+(9,'auth','0004_alter_user_username_opts','2025-09-16 04:56:54.805191'),
+(10,'auth','0005_alter_user_last_login_null','2025-09-16 04:56:54.904356'),
+(11,'auth','0006_require_contenttypes_0002','2025-09-16 04:56:54.904356'),
+(12,'auth','0007_alter_validators_add_error_messages','2025-09-16 04:56:54.920064'),
+(13,'auth','0008_alter_user_username_max_length','2025-09-16 04:56:55.020881'),
+(14,'auth','0009_alter_user_last_name_max_length','2025-09-16 04:56:55.169714'),
+(15,'auth','0010_alter_group_name_max_length','2025-09-16 04:56:55.203132'),
+(16,'auth','0011_update_proxy_permissions','2025-09-16 04:56:55.203132'),
+(17,'auth','0012_alter_user_first_name_max_length','2025-09-16 04:56:55.310963'),
+(18,'core','0001_initial','2025-09-16 04:56:56.563689'),
+(19,'sessions','0001_initial','2025-09-16 04:56:56.612170'),
+(20,'core','0002_roadmapitem_delete_roadmap','2025-09-16 05:26:55.406189'),
+(21,'core','0003_rename_email_verified_userprofile_otp_verified_and_more','2025-09-16 06:53:15.373100');
+
+/*Table structure for table `django_session` */
+
+DROP TABLE IF EXISTS `django_session`;
+
+CREATE TABLE `django_session` (
+  `session_key` varchar(40) NOT NULL,
+  `session_data` longtext NOT NULL,
+  `expire_date` datetime(6) NOT NULL,
+  PRIMARY KEY (`session_key`),
+  KEY `django_session_expire_date_a5c62663` (`expire_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+/*Data for the table `django_session` */
+
+insert  into `django_session`(`session_key`,`session_data`,`expire_date`) values 
+('y7vbcxui9j5pbwd0hrctw3p5z2s2jorn','.eJxVjMsOwiAQRf-FtSG8ZgCX7v0GAgxI1dCktCvjv2uTLnR7zzn3xULc1ha2UZYwETszqdnpd0wxP0rfCd1jv808z31dpsR3hR908OtM5Xk53L-DFkf71kJIY2WxWYiEvibtHIIGZ1CQqt5F49GlCALQaSiESpaawSKBMZ4Ue38A0Qo2yw:1uyTfN:nBnD7nNthot80Z2Ufh1Ee-OU-PU5X9RkQiqllraFMRQ','2025-09-30 11:16:09.927058');
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;

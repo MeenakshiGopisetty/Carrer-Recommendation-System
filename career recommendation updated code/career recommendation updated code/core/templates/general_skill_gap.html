@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Skill Gap Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h2, h3 {
+            color: #333;
+        }
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        li.red {
+            color: red;
+        }
+        p {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h2>General Skill Gap Analysis</h2>
+
+    <h3>Your Extracted Skills</h3>
+    <ul>
+      {% for skill in user_skills %}
+        <li>{{ skill }}</li>
+      {% endfor %}
+    </ul>
+
+    <h3>Skills You Can Improve</h3>
+    {% if missing_skills %}
+      <ul>
+        {% for skill in missing_skills %}
+          <li style="color:red;">{{ skill }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>You have a strong skill set based on your resume 🎉</p>
+    {% endif %}
+</body>
+</html>
